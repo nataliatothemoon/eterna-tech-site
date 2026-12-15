@@ -116,7 +116,7 @@ export const atlas = {
   intro:
     "The Atlas is ETERNA’s central ambition: a living, attributed and evidence-aware map of medicinal knowledge. It would connect traditions, substances, practices and research, without collapsing one system into another. Nothing here is searchable or populated yet.",
   /** Compact homepage teaser copy. */
-  teaserTitle: "A living map of medicinal knowledge — still a concept.",
+  teaserTitle: "A living map of medicinal knowledge, still a concept.",
   teaserIntro:
     "Attributed, evidence-aware, and careful with each tradition’s own terms. Nothing is searchable or populated yet.",
   depthCta: { href: "/atlas", label: "Open the Atlas ambition" },
@@ -302,17 +302,16 @@ export const builds = {
       title: "Tongue analysis",
       homeSummary:
         "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics.",
-      /** Overlay in the polaroid bottom third — grey → opaque on hover. */
+      /** Overlay in the polaroid bottom third: ~65% at rest → 100% on hover. */
       homeOverlay:
-        "Educational TCM report from an integral diagnostic — a photo, a few questions, a clear reading.",
+        "Educational TCM report from an integral diagnostic. A photo, a few questions, a clear reading.",
       /** One inviting line under the title on the homepage cards. */
-      homeInvite:
-        "A photo, a few questions, and a clear educational reading — try it.",
+      homeInvite: "A photo, a few questions, and a clear educational reading. Try it.",
       summary:
         "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
       thumbnail: {
-        src: "/media/tools/lingua-tongue-zone-v3.jpg",
-        alt: "Tongue-zone map with heart, lung, spleen, stomach, kidney and bladder regions",
+        src: "/media/tools/lingua-tongue-chart-v5.jpg",
+        alt: "Antique-style tongue diagnostic chart with organ zones on aged paper",
         width: 1200,
         height: 1500,
       },
@@ -333,23 +332,22 @@ export const builds = {
       href: "/dala-dari",
       title: "Dala Dari",
       homeSummary:
-        "A living catalog of Kazakh plant knowledge — names, reported uses, and sources kept distinct. Early and iterating.",
+        "A living catalog of Kazakh plant knowledge: names, reported uses, and sources kept distinct. Early and iterating.",
       homeOverlay:
-        "A living catalog of Kazakh plant knowledge — early, curious, and still iterating.",
-      homeInvite:
-        "Browse early plant records — names, reported uses, sources kept distinct.",
+        "A living catalog of Kazakh plant knowledge. Early, curious, and still iterating.",
+      homeInvite: "Browse early plant records: names, reported uses, sources kept distinct.",
       summary:
         "A database of Kazakh ethnobotanical knowledge, built to hold medicinal-plant records with their names, reported uses and sources kept distinct from one another.",
       thumbnail: {
         src: "/media/tools/dala-dari-v2.jpg",
-        alt: "Golden steppe field at sunset — atmosphere for Dala Dari",
+        alt: "Golden steppe field at sunset, atmosphere for Dala Dari",
         width: 1200,
         height: 1500,
       },
       points: [
         "Traditional use is kept separate from research findings.",
         "Records are attributed to their sources and communities.",
-        "Early and iterating — scope grows as sources are added.",
+        "Early and iterating. Scope grows as sources are added.",
       ],
       privacy:
         "Educational reference only. Nothing in it is medical advice, and no traditional use is presented as clinically proven.",
@@ -512,9 +510,9 @@ export const founder = {
    * eczema → TCM; lost salve; decades-long vision.
    */
   homeParagraphs: [
-    "I grew up with severe chronic eczema from birth until I was nineteen. Western medicine could not name a cause or a cure; I was told I would need steroids for life. At its worst I could not wear clothes, and I left engineering school for a gap semester. A chance conversation at a ramen shop led me to a traditional Chinese medicine practitioner. Under that care, my eczema resolved. That is my experience — not a claim about any tradition — and it is why I care about diagnostics that surface other pathways when someone is told there is no hope.",
+    "I grew up with severe chronic eczema from birth until I was nineteen. Western medicine could not name a cause or a cure; I was told I would need steroids for life. At its worst I could not wear clothes, and I left engineering school for a gap semester. A chance conversation at a ramen shop led me to a traditional Chinese medicine practitioner. Under that care, my eczema resolved. That is my experience, not a claim about any tradition, and it is why I care about diagnostics that surface other pathways when someone is told there is no hope.",
     "The deeper root is older than my skin. My great-great-grandmother was a traditional medicine woman in the Polish mountains. Family memory holds that she made a salve that eased arthritis across three villages. She died, and no one wrote the formula down. Knowledge that lives only in people can vanish in a generation. That loss is what ETERNA exists to slow.",
-    "I am building this for decades, not months: preserve and structure traditional medicinal knowledge with modern tools, so people with severe chronic illness can find orientation when they are told there is none — without replacing licensed care, and without inventing what was never recorded. AI makes the reading newly possible. The work that matters most is still slow and human.",
+    "I am building this for decades, not months: preserve and structure traditional medicinal knowledge with modern tools, so people with severe chronic illness can find orientation when they are told there is none, without replacing licensed care, and without inventing what was never recorded. AI makes the reading newly possible. The work that matters most is still slow and human.",
   ],
   /** Full /founder page — same story for now; expand later (timeline, photos). */
   paragraphs: [
@@ -556,7 +554,7 @@ export const newsletter = {
 
 /** Short method link used on the homepage Mission band. */
 export const methodTeaser = {
-  line: "How we label evidence — traditional use through validated intervention.",
+  line: "How we label evidence: traditional use through validated intervention.",
   cta: { href: "/method", label: "Read the method" },
 } as const;
 

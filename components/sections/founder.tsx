@@ -98,8 +98,8 @@ export function Founder({ variant = "home" }: FounderProps) {
       <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
         <Reveal className="lg:col-span-5">
           <figure className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
-            {/* Polaroid / film frame — not a stock circle headshot */}
-            <div className="relative border border-ivory-50/18 bg-ivory-100/92 p-3 pb-12 shadow-[0_22px_60px_-30px_rgba(0,0,0,0.9)] sm:p-3.5 sm:pb-14">
+            {/* Polaroid frame: caption lives in the ivory border, not over the photo */}
+            <div className="border border-ivory-50/18 bg-ivory-100/92 p-3 shadow-[0_22px_60px_-30px_rgba(0,0,0,0.9)] sm:p-3.5">
               <div className="relative aspect-[4/5] overflow-hidden bg-ink-950">
                 <Image
                   src={founder.portrait.src}
@@ -110,16 +110,14 @@ export function Founder({ variant = "home" }: FounderProps) {
                   sizes="(max-width: 1024px) 90vw, 36vw"
                   priority={false}
                 />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(6,8,7,0.45)_0%,transparent_42%)]"
-                />
               </div>
-              <figcaption className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3 sm:inset-x-3.5 sm:bottom-3.5">
-                <div>
-                  <Label className="text-ink-850/70">{founder.name}</Label>
-                  <p className="mt-0.5 font-serif text-base font-light text-ink-850/85">{founder.role}</p>
-                </div>
+              <figcaption className="flex flex-col justify-center gap-3 px-3 py-7 sm:px-3.5 sm:py-8">
+                <span className="text-label text-[0.75rem] tracking-[0.14em] text-[#121612]">
+                  {founder.name}
+                </span>
+                <p className="font-serif text-lg font-light leading-snug text-[#121612] sm:text-xl">
+                  {founder.role}
+                </p>
               </figcaption>
             </div>
           </figure>

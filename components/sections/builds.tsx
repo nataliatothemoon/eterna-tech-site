@@ -36,7 +36,7 @@ function OpenAffordance({ label }: { label: string }) {
   return (
     <span
       aria-hidden
-      className="text-label inline-flex w-full items-center justify-between gap-6 border border-ivory-50/25 px-5 py-3.5 text-ivory-100 transition-colors duration-500 group-hover:border-ivory-50/60 group-hover:bg-ivory-50/5 group-focus-within:border-ivory-50/60 sm:w-auto sm:min-w-44"
+                    className="text-label inline-flex w-full items-center justify-between gap-6 border border-ivory-50/25 px-5 py-3.5 text-ivory-100 transition-colors duration-500 group-hover:border-ivory-50/60 group-hover:bg-ivory-50/5 group-focus-within:border-ivory-50/60 sm:w-auto sm:min-w-44 sm:self-start"
     >
       <span>{label}</span>
       <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} />
@@ -113,9 +113,10 @@ export function Builds({ variant = "home" }: BuildsProps) {
               <a
                 href={item.href}
                 aria-labelledby={`${item.id}-title`}
-                className="group flex h-full flex-col outline-none"
+                className="group flex h-full w-full flex-col outline-none"
               >
-                <div className="relative mx-auto w-full max-w-md">
+                {/* One shared column width: polaroid flush with badge/title/Open */}
+                <div className="relative w-full">
                   <div className="relative border border-ivory-50/18 bg-ivory-100/92 p-3 pb-11 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.85)] sm:p-3.5 sm:pb-12">
                     <FilmSprockets side="left" />
                     <FilmSprockets side="right" />
@@ -126,27 +127,27 @@ export function Builds({ variant = "home" }: BuildsProps) {
                           alt={item.thumbnail.alt}
                           width={item.thumbnail.width}
                           height={item.thumbnail.height}
-                          className="size-full object-cover object-center"
-                          sizes="(max-width: 1024px) 90vw, 28vw"
+                          className="size-full object-cover object-top"
+                          sizes="(max-width: 1024px) 90vw, 36vw"
                           priority={i === 0}
                         />
                       ) : null}
-                      {/* Scrim — keeps overlay readable on bright stills (Dala Dari sunrays). */}
+                      {/* Deep bottom scrim so captions read on bright stills */}
                       <div
                         aria-hidden
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-[linear-gradient(to_top,rgba(6,8,7,0.96)_0%,rgba(6,8,7,0.78)_38%,rgba(6,8,7,0.35)_72%,transparent_100%)]"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,rgba(6,8,7,0.97)_0%,rgba(6,8,7,0.88)_32%,rgba(6,8,7,0.55)_58%,rgba(6,8,7,0.18)_82%,transparent_100%)]"
                       />
                       {"homeOverlay" in item && item.homeOverlay ? (
                         <p
                           className={cn(
-                            "absolute inset-x-4 bottom-4 z-10 max-w-[20rem] font-serif text-[0.95rem] font-light leading-snug tracking-[-0.01em] text-pretty",
-                            /* Touch / no-hover: full opacity (no hover affordance). */
+                            "absolute inset-x-4 bottom-4 z-10 max-w-[22rem] font-serif text-[0.95rem] font-light leading-snug tracking-[-0.01em] text-pretty",
+                            /* Touch / no-hover: full opacity */
                             "text-ivory-50",
-                            /* Hover devices: muted at rest, full on hover + keyboard focus. */
-                            "motion-safe:transition-colors motion-safe:duration-500",
-                            "[@media(hover:hover)]:text-ivory-100/55",
-                            "[@media(hover:hover)]:group-hover:text-ivory-50",
-                            "[@media(hover:hover)]:group-focus-visible:text-ivory-50",
+                            /* Hover devices: ~65% at rest → 100% on hover/focus */
+                            "motion-safe:transition-opacity motion-safe:duration-500",
+                            "[@media(hover:hover)]:opacity-[0.65]",
+                            "[@media(hover:hover)]:group-hover:opacity-100",
+                            "[@media(hover:hover)]:group-focus-visible:opacity-100",
                             "sm:inset-x-5 sm:bottom-5 sm:text-[1.02rem]",
                           )}
                         >
@@ -155,8 +156,12 @@ export function Builds({ variant = "home" }: BuildsProps) {
                       ) : null}
                     </div>
                     <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 sm:inset-x-3.5 sm:bottom-3.5">
-                      <Label className="text-ink-850/70">{item.title}</Label>
-                      <Label className="text-ink-850/45">{item.code}</Label>
+                      <span className="text-label text-[0.72rem] font-medium tracking-[0.14em] text-[#121612]">
+                        {item.title}
+                      </span>
+                      <span className="text-label text-[0.72rem] font-medium tracking-[0.14em] text-[#121612]/opacity-75">
+                        {item.code}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -171,7 +176,7 @@ export function Builds({ variant = "home" }: BuildsProps) {
                   >
                     {item.title}
                   </h3>
-                  <p className="mt-3 min-h-[3.25rem] max-w-md text-base leading-relaxed text-ivory-300">
+                  <p className="mt-3 min-h-[3.25rem] text-base leading-relaxed text-ivory-300">
                     {invite}
                   </p>
                   <div className="mt-auto pt-6">

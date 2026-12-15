@@ -20,14 +20,19 @@ export function Hero() {
     >
       <div aria-hidden className="guides pointer-events-none absolute inset-0 -z-20 opacity-50" />
       <div
-        className="intro pointer-events-none absolute inset-0 -z-10 flex items-center justify-center opacity-70 sm:opacity-85"
+        className="intro pointer-events-none absolute inset-0 -z-10 flex items-center justify-center opacity-55 sm:opacity-85"
         style={delay(120)}
       >
-        <Globe className="h-auto w-[min(160vw,92rem)] max-w-none translate-x-[8%] sm:w-[min(120vw,88rem)] sm:translate-x-[12%] lg:translate-x-[18%]" />
+        <Globe className="h-auto w-[min(160vw,92rem)] max-w-none translate-x-[14%] translate-y-[6%] sm:w-[min(120vw,88rem)] sm:translate-x-[12%] sm:translate-y-0 lg:translate-x-[18%]" />
       </div>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_75%,rgba(6,8,7,0.94)_0%,rgba(6,8,7,0.72)_38%,rgba(6,8,7,0.35)_62%,transparent_82%)]"
+      />
+      {/* Keep the mobile eyebrow readable: darken the top band where globe nodes sit. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-[linear-gradient(to_bottom,rgba(6,8,7,0.88)_0%,rgba(6,8,7,0.45)_55%,transparent_100%)] sm:hidden"
       />
       <div
         aria-hidden
