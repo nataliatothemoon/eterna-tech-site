@@ -6,7 +6,7 @@ import { why } from "@/lib/content";
 
 export function Why() {
   return (
-    <Section id="why" labelledBy="why-title" flush>
+    <Section id="why" labelledBy="why-title">
       <Fragments className="pointer-events-none absolute -right-24 top-6 w-[44rem] max-w-none opacity-100 [mask-image:radial-gradient(closest-side,black,transparent)] sm:-right-10 lg:right-0 lg:w-[52rem]" />
 
       <SectionHeader
@@ -32,6 +32,10 @@ export function Why() {
                 <Label>ETERNA, founding principle</Label>
               </figcaption>
             </figure>
+            <p className="mt-12 border-t hairline pt-8 font-serif text-lg font-light leading-snug text-ivory-100 sm:text-xl">
+              {why.pivot[0]}{" "}
+              <span className="text-ivory-50">{why.pivot[1]}</span>
+            </p>
           </Reveal>
         </div>
 

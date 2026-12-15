@@ -26,16 +26,22 @@ export const dalaDariEnabled = Boolean(process.env.DALA_DARI_ORIGIN?.trim());
 
 export type NavItem = { href: string; label: string };
 
+/**
+ * Contact email is only advertised when explicitly configured. The default
+ * hello@ placeholder must not ship as if the mailbox exists.
+ */
+export const contactEmailConfigured = Boolean(
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim(),
+);
+
 export function getNav(): NavItem[] {
   return [
-    { href: "#why", label: "Why" },
+    { href: "#why", label: "Mission" },
     { href: "#atlas", label: "Atlas" },
-    { href: "#architecture", label: "Architecture" },
-    { href: "#initiatives", label: "Initiatives" },
+    { href: "#builds", label: "Work" },
     { href: "/lingua-map", label: "Lingua Map" },
     ...(dalaDariEnabled ? [{ href: "/dala-dari", label: "Dala Dari" }] : []),
-    { href: "#methodology", label: "Methodology" },
-    { href: "#vision", label: "Vision" },
+    { href: "#methodology", label: "Method" },
     { href: "#founder", label: "Founder" },
   ];
 }

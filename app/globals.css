@@ -158,9 +158,10 @@ body::before {
 
 @utility text-label {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  /* 12px minimum for readable mono labels (was 11px). */
+  font-size: 0.75rem;
   line-height: 1.4;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 

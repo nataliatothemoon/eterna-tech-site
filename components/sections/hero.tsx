@@ -53,19 +53,25 @@ export function Hero() {
             >
               {hero.mission}
             </p>
+            <p
+              className="intro mt-5 max-w-xl text-base leading-relaxed text-ivory-300"
+              style={delay(520)}
+            >
+              {hero.support}
+            </p>
 
             <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={delay(600)}>
-              <ButtonLink href="#atlas" variant="solid" className="sm:min-w-64">
-                Explore the Atlas
+              <ButtonLink href={hero.primaryCta.href} variant="solid" className="sm:min-w-64">
+                {hero.primaryCta.label}
               </ButtonLink>
-              <ButtonLink href="#why" className="sm:min-w-64">
-                Why this matters
+              <ButtonLink href={hero.secondaryCta.href} className="sm:min-w-64">
+                {hero.secondaryCta.label}
               </ButtonLink>
             </div>
           </div>
 
           <div className="intro lg:col-span-5 lg:text-right" style={delay(750)}>
-            <p className="text-label text-ivory-300">
+            <p className="font-serif text-[clamp(1.15rem,1.8vw,1.45rem)] font-light leading-snug text-ivory-100">
               {hero.principle[0]}
               <br />
               <span className="text-ivory-50">{hero.principle[1]}</span>
@@ -85,7 +91,7 @@ export function Hero() {
                 } ${i > 0 ? "lg:border-l lg:pl-6 hairline" : ""} ${i % 2 === 1 ? "border-l hairline" : ""}`}
               >
                 <dt>
-                  <Label className="text-ivory-500">{item.label}</Label>
+                  <Label className="text-ivory-400">{item.label}</Label>
                 </dt>
                 <dd className="mt-1.5 font-mono text-sm tracking-wide text-ivory-100">{item.value}</dd>
               </div>

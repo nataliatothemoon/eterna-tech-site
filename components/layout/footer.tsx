@@ -1,8 +1,8 @@
 import { Mark, Wordmark } from "./logo";
 import { Container } from "@/components/ui/container";
 import { Label } from "@/components/ui/label";
-import { footer } from "@/lib/content";
-import { getNav, site } from "@/lib/site";
+import { footer, founder } from "@/lib/content";
+import { contactEmailConfigured, getNav, site } from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -30,13 +30,13 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-4">
-            <Label className="text-ivory-500">Sections</Label>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
+            <Label className="text-ivory-400">Sections</Label>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1">
               {getNav().map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-sm text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
+                    className="inline-flex min-h-11 items-center text-sm text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
                   >
                     {item.label}
                   </a>
@@ -45,7 +45,7 @@ export function Footer() {
               <li>
                 <a
                   href="#follow"
-                  className="text-sm text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
+                  className="inline-flex min-h-11 items-center text-sm text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
                 >
                   Follow
                 </a>
@@ -54,26 +54,43 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-3">
-            <Label className="text-ivory-500">Contact</Label>
-            <p className="mt-5 text-sm text-ivory-300">
-              <a
-                href={`mailto:${site.contactEmail}`}
-                className="underline decoration-ivory-50/20 underline-offset-4 transition-colors hover:text-ivory-50 hover:decoration-ivory-50/60"
-              >
-                {site.contactEmail}
-              </a>
-            </p>
-            <p className="mt-2 text-sm text-ivory-500">{site.domain}</p>
+            <Label className="text-ivory-400">Contact</Label>
+            {contactEmailConfigured ? (
+              <p className="mt-5 text-sm text-ivory-300">
+                <a
+                  href={`mailto:${site.contactEmail}`}
+                  className="inline-flex min-h-11 items-center underline decoration-ivory-50/20 underline-offset-4 transition-colors hover:text-ivory-50 hover:decoration-ivory-50/60"
+                >
+                  {site.contactEmail}
+                </a>
+              </p>
+            ) : (
+              <ul className="mt-5 space-y-1">
+                {founder.links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center text-sm text-ivory-300 underline decoration-ivory-50/20 underline-offset-4 transition-colors hover:text-ivory-50 hover:decoration-ivory-50/60"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-2 text-sm text-ivory-400">{site.domain}</p>
           </div>
         </div>
 
         <div className="mt-16 border-t hairline pt-8">
-          <p className="max-w-3xl text-xs leading-relaxed text-ivory-500">{footer.disclaimer}</p>
+          <p className="max-w-3xl text-xs leading-relaxed text-ivory-400 sm:text-sm">{footer.disclaimer}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <Label className="text-ivory-500">
+            <Label className="text-ivory-400">
               © {year} {site.company}. All rights reserved.
             </Label>
-            <Label className="text-ivory-500">No health information is collected on this site</Label>
+            <p className="max-w-md text-xs leading-relaxed text-ivory-400 sm:text-right">{footer.privacyLine}</p>
           </div>
         </div>
       </Container>

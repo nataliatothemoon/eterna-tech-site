@@ -19,8 +19,9 @@ export function Atlas() {
             intro={atlas.intro}
           />
 
-          <Reveal className="mt-10">
+          <Reveal className="mt-10 flex flex-wrap items-center gap-3">
             <StageBadge stage="concept" />
+            <Label className="text-brass-400">{atlas.comingSoon}</Label>
           </Reveal>
 
           <dl className="mt-14 grid gap-x-8 gap-y-8 sm:grid-cols-2">
