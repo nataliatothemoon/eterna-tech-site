@@ -28,13 +28,9 @@ export const stages: Record<StageId, { label: string; note: string }> = {
 /* ------------------------------------------------------------------ */
 
 /**
- * Hero mission line options (Natalia review). Option A ships in the UI;
- * B and C are listed in the PR for her pick. All hedged for AGENTS.md
+ * Hero mission line options (Natalia review). Option C ships in the UI
+ * (her pick). A/B retained for reference. Hedged for AGENTS.md
  * (pathways / options, not claimed cures).
- *
- * A (default): punchy ancient-meets-modern + autonomy
- * B: fuller mission triad (preserve / consolidate / patient path)
- * C: autonomy-first cut
  */
 export const heroMissionOptions = {
   A: "Preserve ancient medicinal knowledge before it vanishes — and build tools so people anywhere can find pathways that fit their body, restoring medical autonomy without overclaiming.",
@@ -43,10 +39,10 @@ export const heroMissionOptions = {
 } as const;
 
 export const hero = {
-  eyebrow: "A long-term knowledge institution",
-  mission: heroMissionOptions.A,
+  eyebrow: "A living knowledge atlas",
+  mission: heroMissionOptions.C,
   support:
-    "We consolidate deep local knowledge for modern use. Early tools you can try; an Atlas that is still only a concept.",
+    "We're on a mission to build the world's richest database for non-western medicinal technology.",
   principle: ["AI is the enabler.", "Knowledge is the foundation."],
   primaryCta: { href: "#founder", label: "Read our story" },
   secondaryCta: { href: "#tools", label: "Explore the tools" },
