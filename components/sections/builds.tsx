@@ -92,7 +92,8 @@ export function Builds({ variant = "home" }: BuildsProps) {
                         className={cn(
                           "absolute inset-x-4 bottom-4 z-10 max-w-[20rem] font-serif text-[0.95rem] font-light leading-snug tracking-[-0.01em]",
                           "text-ivory-100/35 transition-colors duration-500",
-                          "group-hover:text-ivory-50 sm:inset-x-5 sm:bottom-5 sm:text-[1.02rem]",
+                          "group-hover:text-ivory-50 group-focus-within:text-ivory-50",
+                          "sm:inset-x-5 sm:bottom-5 sm:text-[1.02rem]",
                         )}
                       >
                         {item.homeOverlay}

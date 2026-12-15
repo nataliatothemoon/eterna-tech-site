@@ -290,10 +290,10 @@ export const builds = {
       href: "/lingua-map",
       title: "Tongue analysis",
       homeSummary:
-        "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics. Educational, not a diagnosis.",
+        "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics.",
       /** Overlay in the polaroid bottom third — grey → opaque on hover. */
       homeOverlay:
-        "Educational TCM tongue reading — a comprehensive report from a core diagnostic practice. Not a diagnosis.",
+        "Educational TCM report from an integral diagnostic — a photo, a few questions, a clear reading.",
       summary:
         "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
       thumbnail: {
@@ -309,7 +309,7 @@ export const builds = {
       ],
       privacy:
         "Privacy: your photo and answers are sent for that one request and are not stored. The tool has no accounts. This website itself collects nothing.",
-      cta: "Open tongue analysis",
+      cta: "Open",
       requiresOrigin: false,
     },
     {
@@ -321,7 +321,7 @@ export const builds = {
       homeSummary:
         "A living catalog of Kazakh plant knowledge — names, reported uses, and sources kept distinct. Early and iterating.",
       homeOverlay:
-        "A living catalog of Kazakh plant knowledge — early and iterating. Step in and explore what’s already cited.",
+        "A living catalog of Kazakh plant knowledge — early, curious, and still iterating.",
       summary:
         "A database of Kazakh ethnobotanical knowledge, built to hold medicinal-plant records with their names, reported uses and sources kept distinct from one another.",
       thumbnail: {
@@ -337,7 +337,7 @@ export const builds = {
       ],
       privacy:
         "Educational reference only. Nothing in it is medical advice, and no traditional use is presented as clinically proven.",
-      cta: "Open Dala Dari",
+      cta: "Open",
       requiresOrigin: true,
     },
   ],
