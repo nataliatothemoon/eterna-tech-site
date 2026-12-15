@@ -111,23 +111,23 @@ export function Builds({ variant = "home" }: BuildsProps) {
                           alt={item.thumbnail.alt}
                           width={item.thumbnail.width}
                           height={item.thumbnail.height}
-                          className="size-full object-cover object-[center_20%]"
+                          className="size-full object-cover object-top"
                           sizes="(max-width: 1024px) 92vw, 440px"
                           priority={i === 0}
                         />
                       ) : null}
-                      {/* Scrim only in the bottom third — art stays clear above */}
+                      {/* Scrim strictly in the bottom third — art stays clear above */}
                       <div
                         aria-hidden
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[33%] bg-[linear-gradient(to_top,rgba(14,11,8,0.95)_0%,rgba(14,11,8,0.8)_45%,rgba(14,11,8,0.25)_82%,transparent_100%)]"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-[linear-gradient(to_top,rgba(14,11,8,0.92)_0%,rgba(14,11,8,0.72)_50%,rgba(14,11,8,0.2)_85%,transparent_100%)]"
                       />
                       {"homeOverlay" in item && item.homeOverlay ? (
                         <p
                           className={cn(
-                            "absolute inset-x-4 bottom-0 z-10 box-border flex h-[33%] items-end px-0 pb-4 pt-2 font-serif text-[0.9375rem] font-normal leading-[1.4] tracking-normal text-pretty text-ivory-50",
+                            "absolute inset-x-4 bottom-0 z-10 box-border flex h-[30%] items-end px-0 pb-3.5 font-serif text-[0.9375rem] font-normal leading-[1.4] tracking-normal text-pretty text-ivory-50",
                             "drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]",
                             "motion-safe:transition-opacity motion-safe:duration-500",
-                            "sm:inset-x-5 sm:pb-5 sm:text-[1rem] sm:leading-[1.4]",
+                            "sm:inset-x-5 sm:pb-4 sm:text-[1rem] sm:leading-[1.4]",
                             /* Readable at rest; steps up on hover/focus */
                             "opacity-100",
                             "[@media(hover:hover)]:opacity-[0.9]",

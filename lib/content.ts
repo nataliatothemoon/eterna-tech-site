@@ -316,7 +316,7 @@ export const builds = {
       /** Dark tea-stained archive plate: ivory caption, soft scrim. */
       thumbnailTone: "archive" as const,
       thumbnail: {
-        src: "/media/tools/lingua-tongue-chart-v8.jpg",
+        src: "/media/tools/lingua-tongue-chart-v9.jpg",
         alt: "Antique archive tongue zonal chart on tea-stained paper",
         width: 1200,
         height: 1200,
@@ -347,7 +347,7 @@ export const builds = {
       /** Dark tea-stained archive plate: ivory caption, soft scrim. */
       thumbnailTone: "archive" as const,
       thumbnail: {
-        src: "/media/tools/dala-dari-artemisia-v2.jpg",
+        src: "/media/tools/dala-dari-artemisia-v3.jpg",
         alt: "Antique herbarium plate of Artemisia frigida on tea-stained paper",
         width: 1200,
         height: 1200,
