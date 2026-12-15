@@ -306,9 +306,9 @@ export const builds = {
       title: "Tongue analysis",
       homeSummary:
         "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics. Educational, not a diagnosis.",
-      /** Overlay on the archive plate: readable at rest → steps up on hover. */
+      /** Overlay in plate bottom third: ≤3 lines, readable at rest → steps up on hover. */
       homeOverlay:
-        "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics. Educational, not a diagnosis.",
+        "Educational tongue analysis — a comprehensive TCM diagnostic report. Educational, not a diagnosis.",
       /** One inviting line under the title on the homepage cards. */
       homeInvite: "A photo, a few questions, and a clear educational reading.",
       summary:
@@ -316,7 +316,7 @@ export const builds = {
       /** Dark tea-stained archive plate: ivory caption, soft scrim. */
       thumbnailTone: "archive" as const,
       thumbnail: {
-        src: "/media/tools/lingua-tongue-chart-v7.jpg",
+        src: "/media/tools/lingua-tongue-chart-v8.jpg",
         alt: "Antique archive tongue zonal chart on tea-stained paper",
         width: 1200,
         height: 1200,
@@ -347,7 +347,7 @@ export const builds = {
       /** Dark tea-stained archive plate: ivory caption, soft scrim. */
       thumbnailTone: "archive" as const,
       thumbnail: {
-        src: "/media/tools/dala-dari-artemisia-v1.jpg",
+        src: "/media/tools/dala-dari-artemisia-v2.jpg",
         alt: "Antique herbarium plate of Artemisia frigida on tea-stained paper",
         width: 1200,
         height: 1200,

@@ -51,7 +51,7 @@ export function Header({ nav }: { nav: readonly NavItem[] }) {
     <>
       <a
         href="#main"
-        className="text-label fixed left-4 top-4 z-[90] -translate-y-24 bg-ivory-50 px-4 py-3 text-ink-950 transition-transform focus:translate-y-0"
+        className="text-label fixed left-4 top-4 z-[90] -translate-y-[120%] bg-ivory-50 px-4 py-3 text-ink-950 opacity-0 pointer-events-none transition-[transform,opacity] focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:pointer-events-auto"
       >
         Skip to content
       </a>
