@@ -98,8 +98,7 @@ export function Globe({ className }: { className?: string }) {
         </radialGradient>
       </defs>
 
-      {/* Slow rotating survey ring */}
-      <g className="animate-spin-slow [transform-box:fill-box] [transform-origin:center]">
+      <g className="animate-spin-slow max-sm:!animate-none [transform-box:fill-box] [transform-origin:center]">
         <circle r="124" stroke="#f5f0e4" strokeOpacity="0.12" strokeWidth="0.3" strokeDasharray="0.6 3.2" />
         {ticks.map((t, i) => (
           <path
@@ -114,12 +113,10 @@ export function Globe({ className }: { className?: string }) {
 
       <circle r="108" stroke="#f5f0e4" strokeOpacity="0.14" strokeWidth="0.3" />
 
-      {/* Sphere */}
       <circle r={R} fill="url(#globe-fill)" />
       <circle r={R} fill="url(#globe-limb)" />
       <circle r={R} stroke="#9db3a1" strokeOpacity="0.5" strokeWidth="0.45" />
 
-      {/* Graticule */}
       <g stroke="#bccabd" strokeWidth="0.28">
         {parallels.map((d, i) => (
           <path key={`p${i}`} d={d} strokeOpacity={i === 5 ? 0.42 : 0.2} />
@@ -129,21 +126,18 @@ export function Globe({ className }: { className?: string }) {
         ))}
       </g>
 
-      {/* Connections */}
       <g stroke="#9db3a1" strokeWidth="0.4" strokeDasharray="1.2 1.6" strokeOpacity="0.7">
         {arcs.map((d, i) => (
           <path key={i} d={d} />
         ))}
       </g>
 
-      {/* Aspirational regions */}
       <g stroke="#bccabd" strokeWidth="0.5">
         {markers.map((m, i) =>
           m.visible ? <circle key={i} cx={fmt(m.x)} cy={fmt(m.y)} r="1.7" fill="#060807" strokeOpacity="0.9" /> : null,
         )}
       </g>
 
-      {/* Active initiative: Kazakh medicinal-plant knowledge */}
       {kz.visible ? (
         <g>
           <circle
@@ -151,11 +145,10 @@ export function Globe({ className }: { className?: string }) {
             cy={fmt(kz.y)}
             r="1.8"
             fill="#9db3a1"
-            className="animate-ping-soft [transform-box:fill-box] [transform-origin:center]"
+            className="animate-ping-soft max-sm:!animate-none [transform-box:fill-box] [transform-origin:center]"
           />
           <circle cx={fmt(kz.x)} cy={fmt(kz.y)} r="2.1" fill="#f5f0e4" />
           <circle cx={fmt(kz.x)} cy={fmt(kz.y)} r="5.2" stroke="#f5f0e4" strokeOpacity="0.6" strokeWidth="0.35" />
-          {/* Callout text hidden under sm (illegible smudge behind eyebrow on mobile). Marker stays. */}
           <g className="max-sm:hidden">
             <path
               d={`M${fmt(kz.x - 4)} ${fmt(kz.y - 4)}L${fmt(kz.x - 22)} ${fmt(kz.y - 22)}H${fmt(kz.x - 58)}`}

@@ -48,26 +48,26 @@ export function Hero() {
         <h1
           id="hero-title"
           className="intro mt-6 font-serif text-[clamp(3.4rem,19vw,13.5rem)] font-light leading-[0.9] tracking-[0.05em] text-ivory-50 sm:text-[clamp(3.4rem,16.5vw,13.5rem)]"
-          style={{ ...delay(220), fontVariationSettings: '"opsz" 144' }}
+          style={delay(40)}
         >
           ETERNA
         </h1>
 
         <p
           className="intro mt-10 max-w-3xl font-serif text-[clamp(1.45rem,3.1vw,2.35rem)] font-light leading-[1.22] tracking-[-0.01em] text-ivory-50 text-pretty sm:mt-12"
-          style={delay(400)}
+          style={delay(160)}
         >
           {hero.mission}
         </p>
 
         <p
           className="intro mt-5 max-w-xl font-serif text-lg font-light leading-snug text-ivory-200 sm:text-xl"
-          style={delay(500)}
+          style={delay(240)}
         >
           {hero.support}
         </p>
 
-        <div className="intro mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row" style={delay(620)}>
+        <div className="intro mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row" style={delay(320)}>
           <ButtonLink href={hero.primaryCta.href} variant="solid" className="sm:min-w-56">
             {hero.primaryCta.label}
           </ButtonLink>
