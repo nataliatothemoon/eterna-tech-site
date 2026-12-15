@@ -19,7 +19,7 @@ function FilmSprockets({ side }: { side: "left" | "right" }) {
     <div
       aria-hidden
       className={cn(
-        "absolute top-3 bottom-10 flex w-3 flex-col justify-between py-1",
+        "absolute top-3 bottom-12 flex w-3 flex-col justify-between py-1",
         side === "left" ? "left-1.5" : "right-1.5",
       )}
     >
@@ -46,8 +46,8 @@ export function Builds({ variant = "home" }: BuildsProps) {
 
       <div
         className={cn(
-          "mt-14 grid gap-8 lg:mt-20",
-          items.length > 1 ? "lg:grid-cols-2 lg:gap-10" : "lg:max-w-2xl",
+          "mt-14 grid gap-10 lg:mt-20",
+          items.length > 1 ? "lg:grid-cols-2 lg:gap-12" : "lg:max-w-2xl",
         )}
       >
         {items.map((item, i) => (
@@ -69,8 +69,7 @@ export function Builds({ variant = "home" }: BuildsProps) {
                   "group-hover:rotate-0",
                 )}
               >
-                {/* Polaroid / analog film frame */}
-                <div className="relative border border-ivory-50/18 bg-ivory-100/92 p-3 pb-10 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.85)] sm:p-3.5 sm:pb-12">
+                <div className="relative border border-ivory-50/18 bg-ivory-100/92 p-3 pb-11 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.85)] sm:p-3.5 sm:pb-12">
                   <FilmSprockets side="left" />
                   <FilmSprockets side="right" />
                   <div className="relative aspect-[4/5] overflow-hidden bg-ink-950">
@@ -79,13 +78,26 @@ export function Builds({ variant = "home" }: BuildsProps) {
                       alt={item.thumbnail.alt}
                       width={item.thumbnail.width}
                       height={item.thumbnail.height}
-                      className="size-full object-cover object-center saturate-[0.9]"
+                      className="size-full object-cover object-center"
                       sizes="(max-width: 1024px) 90vw, 28vw"
+                      priority={i === 0}
                     />
+                    {/* Bottom third read zone */}
                     <div
                       aria-hidden
-                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(6,8,7,0.35)_100%)]"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-[linear-gradient(to_top,rgba(6,8,7,0.88)_0%,rgba(6,8,7,0.45)_55%,transparent_100%)]"
                     />
+                    {"homeOverlay" in item && item.homeOverlay ? (
+                      <p
+                        className={cn(
+                          "absolute inset-x-4 bottom-4 z-10 max-w-[20rem] font-serif text-[0.95rem] font-light leading-snug tracking-[-0.01em]",
+                          "text-ivory-100/35 transition-colors duration-500",
+                          "group-hover:text-ivory-50 sm:inset-x-5 sm:bottom-5 sm:text-[1.02rem]",
+                        )}
+                      >
+                        {item.homeOverlay}
+                      </p>
+                    ) : null}
                   </div>
                   <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 sm:inset-x-3.5 sm:bottom-3.5">
                     <Label className="text-ink-850/70">{item.title}</Label>
@@ -95,22 +107,20 @@ export function Builds({ variant = "home" }: BuildsProps) {
               </div>
             ) : null}
 
-            <div className={cn("flex flex-1 flex-col", !full && "mt-8 sm:mt-10")}>
+            <div className={cn("flex flex-1 flex-col", !full && "mt-8 sm:mt-9")}>
               <div className="flex items-center justify-between gap-4">
                 <StageBadge stage={item.stage} />
                 {full ? <Label className="text-ivory-400">{item.code}</Label> : null}
               </div>
               <h3
                 id={`${item.id}-title`}
-                className="text-display mt-6 text-[clamp(1.75rem,3vw,2.5rem)] text-ivory-50 text-balance"
+                className="text-display mt-5 text-[clamp(1.75rem,3vw,2.5rem)] text-ivory-50 text-balance"
               >
                 {item.title}
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-ivory-300">
-                {full ? item.summary : item.homeSummary}
-              </p>
               {full ? (
                 <>
+                  <p className="mt-4 text-base leading-relaxed text-ivory-300">{item.summary}</p>
                   <ul className="mt-7 divide-y divide-ivory-50/10 border-y hairline">
                     {item.points.map((p) => (
                       <li key={p} className="flex gap-4 py-3.5 text-sm leading-relaxed text-ivory-400">
@@ -125,7 +135,7 @@ export function Builds({ variant = "home" }: BuildsProps) {
                   <p className="text-label mt-5 text-ivory-400">{stages[item.stage].note}</p>
                 </>
               ) : null}
-              <div className="mt-auto pt-7">
+              <div className="mt-auto pt-6">
                 <ButtonLink href={item.href} variant="outline" className="w-full sm:w-auto">
                   {item.cta}
                 </ButtonLink>

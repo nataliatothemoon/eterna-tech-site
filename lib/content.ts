@@ -291,13 +291,16 @@ export const builds = {
       title: "Tongue analysis",
       homeSummary:
         "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics. Educational, not a diagnosis.",
+      /** Overlay in the polaroid bottom third — grey → opaque on hover. */
+      homeOverlay:
+        "Educational TCM tongue reading — a comprehensive report from a core diagnostic practice. Not a diagnosis.",
       summary:
         "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
       thumbnail: {
         src: "/media/tools/tongue-analysis.jpg",
-        alt: "Conceptual TCM tongue map used in Lingua Map tongue analysis",
-        width: 960,
-        height: 1200,
+        alt: "Lingua Map v3 product hero — tongue analysis, made simple",
+        width: 1200,
+        height: 1500,
       },
       points: [
         "Uses traditional Chinese medicine’s own terms, with a glossary.",
@@ -317,13 +320,15 @@ export const builds = {
       title: "Dala Dari",
       homeSummary:
         "A living catalog of Kazakh plant knowledge — names, reported uses, and sources kept distinct. Early and iterating.",
+      homeOverlay:
+        "A living catalog of Kazakh plant knowledge — early and iterating. Step in and explore what’s already cited.",
       summary:
         "A database of Kazakh ethnobotanical knowledge, built to hold medicinal-plant records with their names, reported uses and sources kept distinct from one another.",
       thumbnail: {
         src: "/media/tools/dala-dari.jpg",
-        alt: "Wireframe globe marking the Kazakh steppe for Dala Dari",
-        width: 960,
-        height: 1200,
+        alt: "Golden steppe field at sunset — atmosphere for Dala Dari",
+        width: 1200,
+        height: 1500,
       },
       points: [
         "Traditional use is kept separate from research findings.",
