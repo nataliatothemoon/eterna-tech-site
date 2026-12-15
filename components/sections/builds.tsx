@@ -66,6 +66,7 @@ export function Builds({ variant = "home" }: BuildsProps) {
       >
         {items.map((item, i) => {
           const invite = item.homeInvite;
+          const lightStill = item.thumbnailTone === "light";
 
           if (full) {
             return (
@@ -120,35 +121,54 @@ export function Builds({ variant = "home" }: BuildsProps) {
                   <div className="relative border border-ivory-50/18 bg-ivory-100/92 p-3 pb-11 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.85)] sm:p-3.5 sm:pb-12">
                     <FilmSprockets side="left" />
                     <FilmSprockets side="right" />
-                    <div className="relative aspect-[4/5] overflow-hidden bg-ink-950">
+                    <div
+                      className={cn(
+                        "relative aspect-[4/5] overflow-hidden",
+                        lightStill ? "bg-[#ece4d4]" : "bg-ink-950",
+                      )}
+                    >
                       {item.thumbnail ? (
                         <Image
                           src={item.thumbnail.src}
                           alt={item.thumbnail.alt}
                           width={item.thumbnail.width}
                           height={item.thumbnail.height}
-                          className="size-full object-cover object-top"
+                          className={cn(
+                            "size-full",
+                            lightStill ? "object-cover object-[center_18%] scale-[1.06]" : "object-cover object-center",
+                          )}
                           sizes="(max-width: 1024px) 90vw, 36vw"
                           priority={i === 0}
                         />
                       ) : null}
-                      {/* Deep bottom scrim so captions read on bright stills */}
-                      <div
-                        aria-hidden
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,rgba(6,8,7,0.97)_0%,rgba(6,8,7,0.88)_32%,rgba(6,8,7,0.55)_58%,rgba(6,8,7,0.18)_82%,transparent_100%)]"
-                      />
+                      {/* Photo stills keep a dark scrim; light paper charts do not. */}
+                      {!lightStill ? (
+                        <div
+                          aria-hidden
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,rgba(6,8,7,0.97)_0%,rgba(6,8,7,0.88)_32%,rgba(6,8,7,0.55)_58%,rgba(6,8,7,0.18)_82%,transparent_100%)]"
+                        />
+                      ) : null}
                       {"homeOverlay" in item && item.homeOverlay ? (
                         <p
                           className={cn(
                             "absolute inset-x-4 bottom-4 z-10 max-w-[22rem] font-serif text-[0.95rem] font-light leading-snug tracking-[-0.01em] text-pretty",
-                            /* Touch / no-hover: full opacity */
-                            "text-ivory-50",
-                            /* Hover devices: ~65% at rest → 100% on hover/focus */
-                            "motion-safe:transition-opacity motion-safe:duration-500",
-                            "[@media(hover:hover)]:opacity-[0.65]",
-                            "[@media(hover:hover)]:group-hover:opacity-100",
-                            "[@media(hover:hover)]:group-focus-visible:opacity-100",
+                            "motion-safe:transition-colors motion-safe:duration-500",
                             "sm:inset-x-5 sm:bottom-5 sm:text-[1.02rem]",
+                            lightStill
+                              ? cn(
+                                  /* Ink on paper: muted warm grey-brown → full dark ink */
+                                  "text-[#1a1612]",
+                                  "[@media(hover:hover)]:text-[#7a7166]",
+                                  "[@media(hover:hover)]:group-hover:text-[#1a1612]",
+                                  "[@media(hover:hover)]:group-focus-visible:text-[#1a1612]",
+                                )
+                              : cn(
+                                  /* Ivory on photo scrim: ~65% → 100% */
+                                  "text-ivory-50",
+                                  "[@media(hover:hover)]:opacity-[0.65]",
+                                  "[@media(hover:hover)]:group-hover:opacity-100",
+                                  "[@media(hover:hover)]:group-focus-visible:opacity-100",
+                                ),
                           )}
                         >
                           {item.homeOverlay}
@@ -156,10 +176,10 @@ export function Builds({ variant = "home" }: BuildsProps) {
                       ) : null}
                     </div>
                     <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 sm:inset-x-3.5 sm:bottom-3.5">
-                      <span className="text-label text-[0.72rem] font-medium tracking-[0.14em] text-[#121612]">
+                      <span className="text-label text-[0.72rem] font-medium tracking-[0.14em] text-[#0a0c0a]">
                         {item.title}
                       </span>
-                      <span className="text-label text-[0.72rem] font-medium tracking-[0.14em] text-[#121612]/opacity-75">
+                      <span className="text-label text-[0.72rem] font-medium tracking-[0.14em] text-[#0a0c0a]">
                         {item.code}
                       </span>
                     </div>

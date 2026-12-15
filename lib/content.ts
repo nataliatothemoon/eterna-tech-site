@@ -309,8 +309,10 @@ export const builds = {
       homeInvite: "A photo, a few questions, and a clear educational reading. Try it.",
       summary:
         "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
+      /** Light still: ink caption on paper, no dark scrim. */
+      thumbnailTone: "light" as const,
       thumbnail: {
-        src: "/media/tools/lingua-tongue-chart-v5.jpg",
+        src: "/media/tools/lingua-tongue-chart-v6.jpg",
         alt: "Antique-style tongue diagnostic chart with organ zones on aged paper",
         width: 1200,
         height: 1500,
@@ -338,6 +340,8 @@ export const builds = {
       homeInvite: "Browse early plant records: names, reported uses, sources kept distinct.",
       summary:
         "A database of Kazakh ethnobotanical knowledge, built to hold medicinal-plant records with their names, reported uses and sources kept distinct from one another.",
+      /** Photo still: dark bottom scrim + ivory caption. */
+      thumbnailTone: "photo" as const,
       thumbnail: {
         src: "/media/tools/dala-dari-v2.jpg",
         alt: "Golden steppe field at sunset, atmosphere for Dala Dari",
