@@ -297,7 +297,7 @@ export const builds = {
       summary:
         "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
       thumbnail: {
-        src: "/media/tools/tongue-analysis.jpg",
+        src: "/media/tools/tongue-analysis-v2.jpg",
         alt: "Lingua Map v3 product hero — tongue analysis, made simple",
         width: 1200,
         height: 1500,
@@ -325,7 +325,7 @@ export const builds = {
       summary:
         "A database of Kazakh ethnobotanical knowledge, built to hold medicinal-plant records with their names, reported uses and sources kept distinct from one another.",
       thumbnail: {
-        src: "/media/tools/dala-dari.jpg",
+        src: "/media/tools/dala-dari-v2.jpg",
         alt: "Golden steppe field at sunset — atmosphere for Dala Dari",
         width: 1200,
         height: 1500,
