@@ -28,14 +28,20 @@ export const stages: Record<StageId, { label: string; note: string }> = {
 /* ------------------------------------------------------------------ */
 
 /**
- * Hero mission line options (Natalia review). Option C ships in the UI
- * (her pick). A/B retained for reference. Hedged for AGENTS.md
- * (pathways / options, not claimed cures).
+ * Hero mission line options (Natalia review). Release candidate uses the
+ * option C opening (“Ancient knowledge. Modern tools.”) with her
+ * richest-database support line. Hedged for AGENTS.md (pathways / options,
+ * not claimed cures).
  */
 export const heroMissionOptions = {
   A: "Preserve ancient medicinal knowledge before it vanishes — and build tools so people anywhere can find pathways that fit their body, restoring medical autonomy without overclaiming.",
   B: "Preserve ancient medicinal knowledge before it vanishes, consolidate deep local knowledge for modern use, and give people anywhere a path to options that may fit their body — restoring medical autonomy, never inventing what was never known.",
-  C: "Ancient knowledge. Modern tools. Keep medicinal wisdom from being lost across borders, and open honest educational pathways so people can find what fits their body.",
+  /** Punchy option C opening — ships as the hero display line. */
+  C: "Ancient knowledge. Modern tools.",
+  CFull:
+    "Ancient knowledge. Modern tools. Keep medicinal wisdom from being lost across borders, and open honest educational pathways so people can find what fits their body.",
+  /** Prior H3 manifesto — retained for reference. */
+  H3: "Preserve medicinal knowledge before it vanishes — restore people’s path to options that fit their body.",
 } as const;
 
 export const hero = {
@@ -43,52 +49,9 @@ export const hero = {
   mission: heroMissionOptions.C,
   support:
     "We're on a mission to build the world's richest database for non-western medicinal technology.",
-  principle: ["AI is the enabler.", "Knowledge is the foundation."],
-  primaryCta: { href: "#founder", label: "Read our story" },
-  secondaryCta: { href: "#tools", label: "Explore the tools" },
-  meta: [
-    { label: "Stage", value: "Research and early prototypes" },
-    { label: "Open now", value: "Tongue analysis prototype" },
-    { label: "Atlas", value: "Concept — coming soon" },
-    { label: "Standard", value: "Evidence labelled, never overstated" },
-  ],
-} as const;
-
-/* ------------------------------------------------------------------ */
-/* What exists today (proof strip under the hero)                      */
-/* ------------------------------------------------------------------ */
-
-export const exists = {
-  eyebrow: "What exists today",
-  title: "Working proof first. Ambition second.",
-  intro: "One prototype you can try, research still in progress, and a long-term Atlas that does not exist yet.",
-  items: [
-    {
-      id: "lingua-map",
-      stage: "prototype" as const,
-      title: "Tongue analysis",
-      body: "A guided reading of the tongue in the language of Chinese medicine (Lingua Map). Educational, not a diagnosis.",
-      href: "/lingua-map",
-      cta: "Open tongue analysis",
-    },
-    {
-      id: "kazakh",
-      stage: "research" as const,
-      title: "Kazakh plant knowledge",
-      body: "Ethnobotanical records with sources kept distinct. Public as Dala Dari once deployed.",
-      href: null,
-      cta: null,
-      pending: "Not yet public",
-    },
-    {
-      id: "atlas",
-      stage: "concept" as const,
-      title: "Living Knowledge Atlas",
-      body: "The long-term ambition: an attributed, evidence-aware map of medicinal knowledge. Conceptual only today.",
-      href: "#atlas",
-      cta: "Read the ambition",
-    },
-  ],
+  /** Tools first after hero — manifesto stays one viewport; story lands later. */
+  primaryCta: { href: "/#tools", label: "Explore the tools" },
+  secondaryCta: { href: "/#founder", label: "Read our story" },
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -96,11 +59,23 @@ export const exists = {
 /* ------------------------------------------------------------------ */
 
 export const why = {
-  index: "01",
-  eyebrow: "Why this matters",
+  index: "02",
+  eyebrow: "Mission",
   title: "Humanity has spent millennia learning about medicine. Much of it is scattered, unrecorded, or at risk.",
   intro:
     "Medicinal knowledge was never held in one place. It lives in practice, in language, in family lines and in archives, and it is rarely connected to the research that could test it.",
+  /**
+   * Personal root of the mission — kept for the founder section / depth pages.
+   * Not shown on the homepage Mission band (founder carries that story).
+   */
+  story:
+    "Nineteen years of eczema resolved through TCM care. A great-great-grandmother’s arthritis salve lost because nobody wrote it down. That is why this work exists.",
+  quoteAttribution: "One of our founding principles",
+  /** Short heading above the homepage problem list. */
+  problemsEyebrow: "The problem",
+  problemsHeading: "Three problems we are solving.",
+  /** Homepage shows at most three fractures; the rest stay available for depth. */
+  homeFractureIds: ["oral", "archives", "language"] as const,
   fractures: [
     {
       id: "oral",
@@ -138,12 +113,17 @@ export const why = {
 /* ------------------------------------------------------------------ */
 
 export const atlas = {
-  index: "02",
+  index: "03",
   eyebrow: "The Living Knowledge Atlas",
   comingSoon: "Coming soon",
   title: "One long-term infrastructure for connecting what humanity has learned about healing.",
   intro:
     "The Atlas is ETERNA’s central ambition: a living, attributed and evidence-aware map of medicinal knowledge. It would connect traditions, substances, practices and research, without collapsing one system into another. Nothing here is searchable or populated yet.",
+  /** Compact homepage teaser copy. */
+  teaserTitle: "A living map of medicinal knowledge, still a concept.",
+  teaserIntro:
+    "Attributed, evidence-aware, and careful with each tradition’s own terms. Nothing is searchable or populated yet.",
+  depthCta: { href: "/atlas", label: "Long-term vision" },
   principles: [
     {
       title: "Connected, not collapsed",
@@ -166,7 +146,7 @@ export const atlas = {
     label: "Honest status",
     today: [
       "The Atlas is a long-term ambition and research direction.",
-      "Early documentation is under way through the initiatives below.",
+      "Early documentation is under way through research probes and live tools.",
       "The schema, source library and review process are still being defined.",
     ],
     notYet: [
@@ -192,7 +172,7 @@ export type LayerIcon =
   | "provenance";
 
 export const architecture = {
-  index: "03",
+  index: "A1",
   eyebrow: "Knowledge architecture",
   title: "Six layers, connected by relationships rather than merged into one schema.",
   intro:
@@ -259,11 +239,11 @@ export const architecture = {
 export type GlyphId = "strata" | "botanical" | "index";
 
 export const initiatives = {
-  index: "04",
-  eyebrow: "Current initiatives",
+  index: "A2",
+  eyebrow: "Research probes",
   title: "Two research starting points for the Atlas.",
   intro:
-    "Each initiative tests part of the architecture on a real body of knowledge. Kazakh plant documentation lives with the Dala Dari build below, so it is not repeated here. Both items are early and labelled by stage.",
+    "Each initiative tests part of the architecture on a real body of knowledge. Kazakh plant documentation lives with Dala Dari on Tools, so it is not repeated here. Both items are early and labelled by stage.",
   items: [
     {
       id: "eczema",
@@ -311,11 +291,12 @@ export const initiatives = {
  * description, before launch.
  */
 export const builds = {
-  index: "05",
+  index: "01",
   eyebrow: "Tools",
-  title: "Early tools, shown at the stage they have actually reached.",
+  title: "What you can try today.",
   intro:
-    "Small, real tools that test parts of the Atlas architecture. Each is labelled by stage. The tongue analysis prototype and Dala Dari are linked below when their origins are available.",
+    "We consolidate medicinal knowledge so we can build tools that help people. The richer and more accurate the data, the better those tools become. Here are early ones you can try today.",
+  depthCta: { href: "/tools", label: "More about the tools" },
   items: [
     {
       id: "lingua-map",
@@ -323,8 +304,23 @@ export const builds = {
       stage: "prototype",
       href: "/lingua-map",
       title: "Tongue analysis",
+      homeSummary:
+        "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics. Educational, not a diagnosis.",
+      /** Overlay in plate bottom third: ≤3 lines, readable at rest → steps up on hover. */
+      homeOverlay:
+        "Educational tongue analysis — a comprehensive TCM diagnostic report. Educational, not a diagnosis.",
+      /** One inviting line under the title on the homepage cards. */
+      homeInvite: "A photo, a few questions, and a clear educational reading.",
       summary:
         "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
+      /** Dark tea-stained archive plate: ivory caption, soft scrim. */
+      thumbnailTone: "archive" as const,
+      thumbnail: {
+        src: "/media/tools/lingua-tongue-chart-v9.jpg",
+        alt: "Antique archive tongue zonal chart on tea-stained paper",
+        width: 1200,
+        height: 1200,
+      },
       points: [
         "Uses traditional Chinese medicine’s own terms, with a glossary.",
         "Output is educational and tradition-based. It is not a diagnosis.",
@@ -332,7 +328,7 @@ export const builds = {
       ],
       privacy:
         "Privacy: your photo and answers are sent for that one request and are not stored. The tool has no accounts. This website itself collects nothing.",
-      cta: "Open tongue analysis",
+      cta: "Open",
       requiresOrigin: false,
     },
     {
@@ -341,16 +337,29 @@ export const builds = {
       stage: "research",
       href: "/dala-dari",
       title: "Dala Dari",
+      homeSummary:
+        "A living catalog of Kazakh plant knowledge — early and iterating. Step in and explore what’s already cited.",
+      homeOverlay:
+        "A living catalog of Kazakh plant knowledge — early and iterating. Step in and explore what’s already cited.",
+      homeInvite: "Browse early plant records: names, reported uses, sources kept distinct.",
       summary:
         "A database of Kazakh ethnobotanical knowledge, built to hold medicinal-plant records with their names, reported uses and sources kept distinct from one another.",
+      /** Dark tea-stained archive plate: ivory caption, soft scrim. */
+      thumbnailTone: "archive" as const,
+      thumbnail: {
+        src: "/media/tools/dala-dari-artemisia-v3.jpg",
+        alt: "Antique herbarium plate of Artemisia frigida on tea-stained paper",
+        width: 1200,
+        height: 1200,
+      },
       points: [
         "Traditional use is kept separate from research findings.",
         "Records are attributed to their sources and communities.",
-        "Early and in development. Contents are not yet complete.",
+        "Early and iterating. Scope grows as sources are added.",
       ],
       privacy:
         "Educational reference only. Nothing in it is medical advice, and no traditional use is presented as clinically proven.",
-      cta: "Open Dala Dari",
+      cta: "Open",
       requiresOrigin: true,
     },
   ],
@@ -361,7 +370,7 @@ export const builds = {
 /* ------------------------------------------------------------------ */
 
 export const methodology = {
-  index: "06",
+  index: "M1",
   eyebrow: "Methodology",
   title: "Careful enough to be trusted by the people who hold the knowledge, and by those who test it.",
   intro:
@@ -441,19 +450,23 @@ export const methodology = {
 /* Long-term vision                                                    */
 /* ------------------------------------------------------------------ */
 
-export type HorizonIcon = "research" | "health" | "longitudinal" | "wearables";
+export type HorizonIcon = "research" | "health";
 
+/**
+ * Vision horizons III–IV (longitudinal / wearables) are parked — not shown
+ * on home or subpages (IA v2 cut list; wellness-adjacent without foundation).
+ */
 export const vision = {
-  index: "07",
-  eyebrow: "Long-term vision",
-  title: "A decades-long horizon, built from the foundation up.",
+  index: "A3",
+  eyebrow: "Near horizons",
+  title: "Built from the foundation up.",
   intro:
-    "Each horizon depends on the one before it. Later horizons are directions of travel, not commitments or timelines.",
+    "Each horizon depends on the one before it. Later directions are not commitments or timelines.",
   horizons: [
     {
       id: "research",
       numeral: "I",
-      icon: "research",
+      icon: "research" as const,
       title: "Research infrastructure",
       status: "Current focus",
       body: "Open schemas, source libraries and review processes that let medicinal knowledge be structured, cited and corrected.",
@@ -461,26 +474,10 @@ export const vision = {
     {
       id: "health",
       numeral: "II",
-      icon: "health",
+      icon: "health" as const,
       title: "Health applications",
       status: "Future direction",
       body: "Educational and decision-support tools that draw on the Atlas, with transparent evidence labelling. They would be built only once the foundations and safeguards are proven.",
-    },
-    {
-      id: "longitudinal",
-      numeral: "III",
-      icon: "longitudinal",
-      title: "Longitudinal pattern tracking",
-      status: "Future direction",
-      body: "With explicit consent and privacy by design, studying how personal health context changes over time. These are research questions, not promised outcomes.",
-    },
-    {
-      id: "wearables",
-      numeral: "IV",
-      icon: "wearables",
-      title: "Wearable integrations",
-      status: "Exploratory",
-      body: "Relating physiological signals from consumer wearables to the knowledge base, to ask better questions about patterns over time.",
     },
   ],
   partnerships: {
@@ -496,16 +493,36 @@ export const vision = {
 /* ------------------------------------------------------------------ */
 
 /**
- * Founder copy drawn from Natalia’s own founder context. Portrait still
- * TODO(natalia): add a real photo when ready. Medical language is framed as
- * personal experience and family oral history, never as clinical claims.
+ * Founder copy drawn from Natalia’s Forma application answers and founder
+ * context. Medical language is personal experience and family oral history —
+ * never clinical claims. Portrait: public/media/founder/natalia-founder.jpg.
+ *
+ * Homepage carries a real story band (shortened). `/founder` keeps the same
+ * paragraphs for now; Natalia will expand that page later.
  */
 export const founder = {
-  index: "08",
+  index: "04",
   eyebrow: "Founder story",
   title: "Why this is being built.",
   name: "Natalia Stefanowski",
   role: "Founder, ETERNA",
+  portrait: {
+    src: "/media/founder/natalia-founder.jpg",
+    alt: "Natalia Stefanowski, founder of ETERNA",
+    width: 2592,
+    height: 1944,
+  },
+  depthCta: { href: "/founder", label: "More on the founder page" },
+  /**
+   * Homepage story — shorter than the archive paragraphs, still the real arc:
+   * eczema → TCM; lost salve; decades-long vision.
+   */
+  homeParagraphs: [
+    "I grew up with severe chronic eczema from birth until I was nineteen. Western medicine could not name a cause or a cure; I was told I would need steroids for life. At its worst I could not wear clothes, and I left engineering school for a gap semester. A chance conversation at a ramen shop led me to a traditional Chinese medicine practitioner. Under that care, my eczema resolved. That is my experience, not a claim about any tradition, and it is why I care about diagnostics that surface other pathways when someone is told there is no hope.",
+    "The deeper root is older than my skin. My great-great-grandmother was a traditional medicine woman in the Polish mountains. Family memory holds that she made a salve that eased arthritis across three villages. She died, and no one wrote the formula down. Knowledge that lives only in people can vanish in a generation. That loss is what ETERNA exists to slow.",
+    "I am building this for decades, not months: preserve and structure traditional medicinal knowledge with modern tools, so people with severe chronic illness can find orientation when they are told there is none, without replacing licensed care, and without inventing what was never recorded. AI makes the reading newly possible. The work that matters most is still slow and human.",
+  ],
+  /** Full /founder page — same story for now; expand later (timeline, photos). */
   paragraphs: [
     "I grew up with severe chronic eczema, from birth until I was nineteen. Western medicine could not name a cause or a cure, and I was told I would need steroids for life. At its worst I could not wear clothes, and I took a gap semester from engineering school. A chance conversation at a ramen shop led me to a traditional Chinese medicine practitioner; under that care, my eczema resolved. That is my experience — not a general claim about any tradition — and it is why I care about diagnostics that surface other pathways when someone is told there is no hope.",
     "The deeper root is older than my skin. My great-great-grandmother was a traditional medicine woman in the Polish mountains. Family memory holds that she made a salve that eased arthritis across three villages. She died, and no one wrote the formula down. Knowledge that lives only in people can vanish in a generation. That loss is what ETERNA exists to slow: preserve, attribute and structure medicinal knowledge before it disappears, without inventing what was never recorded.",
@@ -532,7 +549,7 @@ export const founder = {
 /* ------------------------------------------------------------------ */
 
 export const newsletter = {
-  index: "09",
+  index: "05",
   eyebrow: "Follow the mission",
   title: "Follow the work as it unfolds.",
   body: "Occasional, considered updates on research, initiatives and milestones. No noise, and no health information requested, ever.",
@@ -541,6 +558,11 @@ export const newsletter = {
   pendingNote: "Email updates are not configured yet. Follow along on X or LinkedIn until a list is ready.",
   subject: "Follow ETERNA",
   message: "Please add me to updates about ETERNA.",
+} as const;
+
+/** Short method link used on the homepage Mission band. */
+export const methodTeaser = {
+  cta: { href: "/method", label: "Read the method" },
 } as const;
 
 /* ------------------------------------------------------------------ */
