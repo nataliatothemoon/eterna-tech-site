@@ -1,6 +1,8 @@
 /**
  * Global site configuration. Edit here, not in components.
  */
+import { resolveDalaDariOrigin } from "./origins";
+
 export const site = {
   name: "ETERNA",
   company: "Eterna Tech",
@@ -18,24 +20,28 @@ export const site = {
 } as const;
 
 /**
- * Base-path mounted builds (see rewrites in next.config.ts). Dala Dari is only
- * live once DALA_DARI_ORIGIN is set, so it is only linked then. Read at build
- * time on the server; do not call from client components.
+ * Base-path mounted builds (see rewrites in next.config.ts). Dala Dari
+ * defaults to the live kazakhtradmed-v2 origin; set DALA_DARI_ORIGIN=off to
+ * hide it. Read at build time on the server; do not call from client components.
  */
-export const dalaDariEnabled = Boolean(process.env.DALA_DARI_ORIGIN?.trim());
+export const dalaDariEnabled = Boolean(resolveDalaDariOrigin());
 
 export type NavItem = { href: string; label: string };
 
+/**
+ * Contact email is only advertised when explicitly configured. The default
+ * hello@ placeholder must not ship as if the mailbox exists.
+ */
+export const contactEmailConfigured = Boolean(
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim(),
+);
+
 export function getNav(): NavItem[] {
   return [
-    { href: "#why", label: "Why" },
+    { href: "#why", label: "Mission" },
+    { href: "#tools", label: "Tools" },
+    { href: "#methodology", label: "Method" },
     { href: "#atlas", label: "Atlas" },
-    { href: "#architecture", label: "Architecture" },
-    { href: "#initiatives", label: "Initiatives" },
-    { href: "/lingua-map", label: "Lingua Map" },
-    ...(dalaDariEnabled ? [{ href: "/dala-dari", label: "Dala Dari" }] : []),
-    { href: "#methodology", label: "Methodology" },
-    { href: "#vision", label: "Vision" },
     { href: "#founder", label: "Founder" },
   ];
 }

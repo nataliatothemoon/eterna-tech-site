@@ -2,17 +2,18 @@ import { Mail } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 import { Label } from "@/components/ui/label";
-import { newsletter } from "@/lib/content";
-import { site } from "@/lib/site";
+import { founder, newsletter } from "@/lib/content";
+import { contactEmailConfigured, site } from "@/lib/site";
 
 /**
  * There is intentionally no form: the site has no backend and collects no
- * data. The call to action opens the visitor’s own email client. When a
- * mailing-list provider is chosen, replace this with a proper form
- * (see README, “Adding a mailing list”).
+ * data. The email CTA only appears when NEXT_PUBLIC_CONTACT_EMAIL is set, so
+ * a placeholder mailbox is never advertised.
  */
 export function Newsletter() {
-  const href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(newsletter.subject)}&body=${encodeURIComponent(newsletter.message)}`;
+  const href = contactEmailConfigured
+    ? `mailto:${site.contactEmail}?subject=${encodeURIComponent(newsletter.subject)}&body=${encodeURIComponent(newsletter.message)}`
+    : null;
 
   return (
     <Section id="follow" labelledBy="follow-title" className="bg-ink-900">
@@ -43,15 +44,40 @@ export function Newsletter() {
         </div>
 
         <Reveal delay={240} className="lg:col-span-5">
-          <a
-            href={href}
-            className="group flex items-center justify-between gap-6 border border-ivory-50 bg-ivory-50 px-6 py-5 text-ink-950 transition-colors duration-500 hover:border-sage-300 hover:bg-sage-300"
-          >
-            <span className="text-label">{newsletter.cta}</span>
-            <Mail aria-hidden className="size-5 transition-transform duration-500 group-hover:-translate-y-0.5" strokeWidth={1.5} />
-          </a>
-          <p className="mt-5 text-sm leading-relaxed text-ivory-400">{newsletter.note}</p>
-          <p className="text-label mt-3 text-ivory-500">We never ask for health information</p>
+          {href ? (
+            <>
+              <a
+                href={href}
+                className="group flex min-h-14 items-center justify-between gap-6 border border-ivory-50 bg-ivory-50 px-6 py-5 text-ink-950 transition-colors duration-500 hover:border-sage-300 hover:bg-sage-300"
+              >
+                <span className="text-label">{newsletter.cta}</span>
+                <Mail aria-hidden className="size-5 transition-transform duration-500 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+              </a>
+              <p className="mt-5 text-sm leading-relaxed text-ivory-400">{newsletter.note}</p>
+            </>
+          ) : (
+            <>
+              <ul className="divide-y divide-ivory-50/10 border-y hairline">
+                {founder.links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-14 items-center justify-between gap-4 py-4 text-ivory-100 transition-colors hover:text-sage-300"
+                    >
+                      <span className="text-label">{link.label}</span>
+                      <span aria-hidden className="text-ivory-400">
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm leading-relaxed text-ivory-400">{newsletter.pendingNote}</p>
+            </>
+          )}
+          <p className="text-label mt-3 text-ivory-400">We never ask for health information here</p>
         </Reveal>
       </div>
     </Section>

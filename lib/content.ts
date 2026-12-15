@@ -27,16 +27,67 @@ export const stages: Record<StageId, { label: string; note: string }> = {
 /* Hero                                                                */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Hero mission line options (Natalia review). Option C ships in the UI
+ * (her pick). A/B retained for reference. Hedged for AGENTS.md
+ * (pathways / options, not claimed cures).
+ */
+export const heroMissionOptions = {
+  A: "Preserve ancient medicinal knowledge before it vanishes — and build tools so people anywhere can find pathways that fit their body, restoring medical autonomy without overclaiming.",
+  B: "Preserve ancient medicinal knowledge before it vanishes, consolidate deep local knowledge for modern use, and give people anywhere a path to options that may fit their body — restoring medical autonomy, never inventing what was never known.",
+  C: "Ancient knowledge. Modern tools. Keep medicinal wisdom from being lost across borders, and open honest educational pathways so people can find what fits their body.",
+} as const;
+
 export const hero = {
-  eyebrow: "A long-term knowledge institution",
-  mission:
-    "Preserving, structuring and connecting the world’s medicinal knowledge across cultures and generations.",
+  eyebrow: "A living knowledge atlas",
+  mission: heroMissionOptions.C,
+  support:
+    "We're on a mission to build the world's richest database for non-western medicinal technology.",
   principle: ["AI is the enabler.", "Knowledge is the foundation."],
+  primaryCta: { href: "#founder", label: "Read our story" },
+  secondaryCta: { href: "#tools", label: "Explore the tools" },
   meta: [
-    { label: "Institution", value: "Eterna Tech" },
-    { label: "Horizon", value: "Generational" },
-    { label: "Phase", value: "Foundations" },
-    { label: "Domain", value: "eternalabs.tech" },
+    { label: "Stage", value: "Research and early prototypes" },
+    { label: "Open now", value: "Tongue analysis prototype" },
+    { label: "Atlas", value: "Concept — coming soon" },
+    { label: "Standard", value: "Evidence labelled, never overstated" },
+  ],
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* What exists today (proof strip under the hero)                      */
+/* ------------------------------------------------------------------ */
+
+export const exists = {
+  eyebrow: "What exists today",
+  title: "Working proof first. Ambition second.",
+  intro: "One prototype you can try, research still in progress, and a long-term Atlas that does not exist yet.",
+  items: [
+    {
+      id: "lingua-map",
+      stage: "prototype" as const,
+      title: "Tongue analysis",
+      body: "A guided reading of the tongue in the language of Chinese medicine (Lingua Map). Educational, not a diagnosis.",
+      href: "/lingua-map",
+      cta: "Open tongue analysis",
+    },
+    {
+      id: "kazakh",
+      stage: "research" as const,
+      title: "Kazakh plant knowledge",
+      body: "Ethnobotanical records with sources kept distinct. Public as Dala Dari once deployed.",
+      href: null,
+      cta: null,
+      pending: "Not yet public",
+    },
+    {
+      id: "atlas",
+      stage: "concept" as const,
+      title: "Living Knowledge Atlas",
+      body: "The long-term ambition: an attributed, evidence-aware map of medicinal knowledge. Conceptual only today.",
+      href: "#atlas",
+      cta: "Read the ambition",
+    },
   ],
 } as const;
 
@@ -79,6 +130,7 @@ export const why = {
   ],
   quote:
     "ETERNA exists to make sure the next generations don’t have to rediscover everything humanity has already learned.",
+  pivot: ["AI is the enabler.", "Knowledge is the foundation."],
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -88,9 +140,10 @@ export const why = {
 export const atlas = {
   index: "02",
   eyebrow: "The Living Knowledge Atlas",
+  comingSoon: "Coming soon",
   title: "One long-term infrastructure for connecting what humanity has learned about healing.",
   intro:
-    "The Atlas is ETERNA’s central ambition: a living, attributed and evidence-aware map of medicinal knowledge. It would connect traditions, substances, practices and research, without collapsing one system into another.",
+    "The Atlas is ETERNA’s central ambition: a living, attributed and evidence-aware map of medicinal knowledge. It would connect traditions, substances, practices and research, without collapsing one system into another. Nothing here is searchable or populated yet.",
   principles: [
     {
       title: "Connected, not collapsed",
@@ -208,9 +261,9 @@ export type GlyphId = "strata" | "botanical" | "index";
 export const initiatives = {
   index: "04",
   eyebrow: "Current initiatives",
-  title: "Three starting points for the Atlas.",
+  title: "Two research starting points for the Atlas.",
   intro:
-    "Each initiative tests part of the architecture on a real body of knowledge. All three are early and labelled by stage.",
+    "Each initiative tests part of the architecture on a real body of knowledge. Kazakh plant documentation lives with the Dala Dari build below, so it is not repeated here. Both items are early and labelled by stage.",
   items: [
     {
       id: "eczema",
@@ -228,23 +281,8 @@ export const initiatives = {
       caption: "Strata · illustrative",
     },
     {
-      id: "kazakh",
-      code: "INI-02",
-      stage: "research",
-      glyph: "botanical",
-      title: "Kazakh medicinal-plant knowledge.",
-      summary:
-        "Documenting and structuring traditional medicinal-plant knowledge from Kazakh communities and sources, with plant names across languages, reported uses and clear attribution to those who hold it.",
-      points: [
-        "Names recorded in Kazakh, Russian and Latin.",
-        "Traditional use is kept separate from research findings.",
-        "Attribution to sources and communities comes first.",
-      ],
-      caption: "48.0°N 68.0°E · Central Asia",
-    },
-    {
       id: "index",
-      code: "INI-03",
+      code: "INI-02",
       stage: "concept",
       glyph: "index",
       title: "A living index of non-Western medical technologies.",
@@ -266,35 +304,36 @@ export const initiatives = {
 
 /**
  * Each build is a separate app served under this domain (see rewrites in
- * next.config.ts). Dala Dari only links once DALA_DARI_ORIGIN is set; see
- * `getBuildLinks` in lib/site.ts.
+ * next.config.ts). Dala Dari is omitted from the homepage until
+ * Dala Dari is enabled by default (see `dalaDariEnabled` in lib/site.ts).
  *
  * TODO(natalia): confirm the privacy wording below, and the Dala Dari
  * description, before launch.
  */
 export const builds = {
   index: "05",
-  eyebrow: "Flagship builds",
-  title: "Early working builds, shown at the stage they have actually reached.",
+  eyebrow: "Tools",
+  title: "Early tools, shown at the stage they have actually reached.",
   intro:
-    "Alongside the initiatives, ETERNA is building small, real tools to learn from. Each lives at its own address under eternalabs.tech and is labelled by stage.",
+    "Small, real tools that test parts of the Atlas architecture. Each is labelled by stage. The tongue analysis prototype and Dala Dari are linked below when their origins are available.",
   items: [
     {
       id: "lingua-map",
       code: "BLD-01",
       stage: "prototype",
       href: "/lingua-map",
-      title: "Lingua Map",
+      title: "Tongue analysis",
       summary:
-        "A guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
+        "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
       points: [
         "Uses traditional Chinese medicine’s own terms, with a glossary.",
         "Output is educational and tradition-based. It is not a diagnosis.",
         "Does not claim clinical validation.",
       ],
       privacy:
-        "Privacy: your photo and answers are sent to an AI analysis service for that one request. Lingua Map has no accounts and does not store them. This website itself collects nothing.",
-      cta: "Open Lingua Map",
+        "Privacy: your photo and answers are sent for that one request and are not stored. The tool has no accounts. This website itself collects nothing.",
+      cta: "Open tongue analysis",
+      requiresOrigin: false,
     },
     {
       id: "dala-dari",
@@ -309,9 +348,10 @@ export const builds = {
         "Records are attributed to their sources and communities.",
         "Early and in development. Contents are not yet complete.",
       ],
-      privacy: "Educational reference only. Nothing in it is medical advice, and no traditional use is presented as clinically proven.",
+      privacy:
+        "Educational reference only. Nothing in it is medical advice, and no traditional use is presented as clinically proven.",
       cta: "Open Dala Dari",
-      pending: "Not yet public. This build will appear here when it is deployed.",
+      requiresOrigin: true,
     },
   ],
 } as const;
@@ -393,7 +433,7 @@ export const methodology = {
   commitments: [
     "We do not claim a traditional remedy is clinically proven without appropriate evidence.",
     "We label prototypes and research-stage work as such.",
-    "We do not store health information. Lingua Map handles a photo and answers for a single request, and says so plainly.",
+    "We do not store health information. Lingua Map sends a photo and answers for one request only, and does not keep them.",
   ],
 } as const;
 
@@ -456,19 +496,34 @@ export const vision = {
 /* ------------------------------------------------------------------ */
 
 /**
- * TODO(founder): replace with the founder’s own name, portrait and personal
- * story. The text below is written only from ETERNA’s stated mission and
- * makes no biographical claims.
+ * Founder copy drawn from Natalia’s own founder context. Portrait still
+ * TODO(natalia): add a real photo when ready. Medical language is framed as
+ * personal experience and family oral history, never as clinical claims.
  */
 export const founder = {
   index: "08",
   eyebrow: "Founder story",
   title: "Why this is being built.",
-  role: "Founder, Eterna Tech",
+  name: "Natalia Stefanowski",
+  role: "Founder, ETERNA",
   paragraphs: [
-    "Most of what medicine knows today began as observation. Someone noticed something, wrote it down or taught it to another person, and it endured. Much of that effort still sits beyond the reach of modern research: in languages few people read, in archives few people visit, and in the memories of people we may not get to ask twice.",
-    "I am building ETERNA because this seems worth working on for decades, not months. AI makes it newly possible to read, structure and connect what has been gathered. But the work that matters most is slow, human and careful: finding the sources, naming the people, keeping the context, and being honest about what is actually known.",
-    "I do not yet know how far this will go. I do know it should be built with humility toward every tradition it touches, and with a refusal to claim more than the evidence allows.",
+    "I grew up with severe chronic eczema, from birth until I was nineteen. Western medicine could not name a cause or a cure, and I was told I would need steroids for life. At its worst I could not wear clothes, and I took a gap semester from engineering school. A chance conversation at a ramen shop led me to a traditional Chinese medicine practitioner; under that care, my eczema resolved. That is my experience — not a general claim about any tradition — and it is why I care about diagnostics that surface other pathways when someone is told there is no hope.",
+    "The deeper root is older than my skin. My great-great-grandmother was a traditional medicine woman in the Polish mountains. Family memory holds that she made a salve that eased arthritis across three villages. She died, and no one wrote the formula down. Knowledge that lives only in people can vanish in a generation. That loss is what ETERNA exists to slow: preserve, attribute and structure medicinal knowledge before it disappears, without inventing what was never recorded.",
+    "I am building this for decades, not months. AI makes it newly possible to read and connect what has been gathered. The work that matters most is still slow and human: finding sources, naming custodians, keeping each tradition’s own terms, and refusing to claim more than the evidence allows.",
+  ],
+  links: [
+    {
+      label: "Forma founder page",
+      href: "https://www.forma.city/founders/natalia-stefanowski",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/natalia-stefanowski-810a77221/",
+    },
+    {
+      label: "X",
+      href: "https://x.com/natalia2themoon",
+    },
   ],
 } as const;
 
@@ -482,7 +537,8 @@ export const newsletter = {
   title: "Follow the work as it unfolds.",
   body: "Occasional, considered updates on research, initiatives and milestones. No noise, and no health information requested, ever.",
   cta: "Request updates by email",
-  note: "The mailing list is still being set up. Until then, a short email is the way to be included.",
+  note: "A mailing list is not live yet. If a contact address is configured for this deployment, the button opens your own email client. Otherwise follow Natalia on the links below.",
+  pendingNote: "Email updates are not configured yet. Follow along on X or LinkedIn until a list is ready.",
   subject: "Follow ETERNA",
   message: "Please add me to updates about ETERNA.",
 } as const;
@@ -494,4 +550,6 @@ export const newsletter = {
 export const footer = {
   disclaimer:
     "ETERNA is an educational and research project. Nothing on this site is medical advice, diagnosis or treatment, and no traditional use described here should be taken as clinically proven unless explicitly stated. Consult a qualified health professional about any health concern.",
+  privacyLine:
+    "Lingua Map sends a photo and answers for one request only and does not store them. This website itself collects nothing.",
 } as const;

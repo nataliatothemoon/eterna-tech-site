@@ -80,7 +80,7 @@ export function Header({ nav }: { nav: readonly NavItem[] }) {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-label whitespace-nowrap text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
+                    className="text-label inline-flex min-h-11 items-center whitespace-nowrap text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
                   >
                     {item.label}
                   </a>

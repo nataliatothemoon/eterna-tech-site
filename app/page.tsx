@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
+import { Exists } from "@/components/sections/exists";
 import { Why } from "@/components/sections/why";
 import { Atlas } from "@/components/sections/atlas";
 import { Architecture } from "@/components/sections/architecture";
@@ -41,6 +42,7 @@ export default function HomePage() {
       <Header nav={getNav()} />
       <main id="main">
         <Hero />
+        <Exists />
         <Why />
         <Atlas />
         <Architecture />
