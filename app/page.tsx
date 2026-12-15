@@ -5,11 +5,12 @@ import { Why } from "@/components/sections/why";
 import { Atlas } from "@/components/sections/atlas";
 import { Architecture } from "@/components/sections/architecture";
 import { Initiatives } from "@/components/sections/initiatives";
+import { Builds } from "@/components/sections/builds";
 import { Methodology } from "@/components/sections/methodology";
 import { Vision } from "@/components/sections/vision";
 import { Founder } from "@/components/sections/founder";
 import { Newsletter } from "@/components/sections/newsletter";
-import { site } from "@/lib/site";
+import { getNav, site } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -37,13 +38,14 @@ const jsonLd = {
 export default function HomePage() {
   return (
     <>
-      <Header />
+      <Header nav={getNav()} />
       <main id="main">
         <Hero />
         <Why />
         <Atlas />
         <Architecture />
         <Initiatives />
+        <Builds />
         <Methodology />
         <Vision />
         <Founder />

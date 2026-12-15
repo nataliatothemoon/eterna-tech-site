@@ -2,7 +2,7 @@ import { Mark, Wordmark } from "./logo";
 import { Container } from "@/components/ui/container";
 import { Label } from "@/components/ui/label";
 import { footer } from "@/lib/content";
-import { nav, site } from "@/lib/site";
+import { getNav, site } from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -32,7 +32,7 @@ export function Footer() {
           <nav aria-label="Footer" className="lg:col-span-4">
             <Label className="text-ivory-500">Sections</Label>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
-              {nav.map((item) => (
+              {getNav().map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}

@@ -12,7 +12,7 @@ This repository contains **Website v1**: a single, statically generated homepage
 - Tailwind CSS v4 with design tokens in `app/globals.css`
 - [`lucide-react`](https://lucide.dev) icons (the only runtime dependency beyond Next/React)
 - Fonts via `next/font/google`: Newsreader (serif headlines), Geist (body), Geist Mono (technical labels)
-- No database, no API routes, no analytics, no cookies. The site collects no data.
+- No database, no API routes, no analytics, no cookies. This site collects no data; `/lingua-map` is a separate app with its own privacy statement.
 
 ## Run locally
 
@@ -37,6 +37,8 @@ npx tsc --noEmit   # type check
 | Variable                    | Default                  | Purpose                                                  |
 | --------------------------- | ------------------------ | -------------------------------------------------------- |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `hello@eternalabs.tech`  | Address used by the "Follow the mission" call to action. |
+| `LINGUA_MAP_ORIGIN`         | `https://lingua-map-v3.vercel.app` | Deployment that `/lingua-map` is rewritten to.   |
+| `DALA_DARI_ORIGIN`          | unset                    | Deployment that `/dala-dari` is rewritten to. Unset = no rewrite, no link, `/dala-dari` 404s. Build-time; redeploy after changing. |
 
 Copy `.env.example` to `.env.local` to override. Other site-wide constants (name, domain, nav) live in `lib/site.ts`.
 
@@ -56,6 +58,10 @@ Or with the CLI: `npx vercel` for a preview, `npx vercel --prod` for production.
 ### Other hosts
 
 Run `npm run build` then `npm run start` behind a reverse proxy, or build a container around those two commands. Node 20.9+ is required.
+
+### Subpages (rewrites)
+
+`/lingua-map` and `/dala-dari` are separate Next.js apps (built with `basePath` set to the same path) proxied through rewrites in `next.config.ts`. `/lingua-map` is exempt from the site-wide `camera=()` Permissions-Policy so the tongue capture works. See `docs/features/flagship-builds-subpages.md`.
 
 ### Pre-launch checklist
 
