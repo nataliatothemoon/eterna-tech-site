@@ -315,7 +315,7 @@ export const builds = {
   eyebrow: "Tools",
   title: "Early tools, shown at the stage they have actually reached.",
   intro:
-    "Small, real tools that test parts of the Atlas architecture. Each is labelled by stage. The tongue analysis prototype is live; Dala Dari appears here only when it is publicly deployed.",
+    "Small, real tools that test parts of the Atlas architecture. Each is labelled by stage. The tongue analysis prototype and Dala Dari are linked below when their origins are available.",
   items: [
     {
       id: "lingua-map",
