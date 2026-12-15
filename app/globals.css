@@ -67,13 +67,12 @@
       opacity: 0;
     }
   }
+  /* Transform-only: opacity:0 + fill-mode both delayed LCP on the hero brand. */
   @keyframes rise {
     from {
-      opacity: 0;
       transform: translateY(22px);
     }
     to {
-      opacity: 1;
       transform: none;
     }
   }
@@ -202,8 +201,17 @@ body::before {
 
 /* Hero intro uses pure CSS so it works before hydration. */
 .intro {
-  animation: rise 1.3s var(--ease-institution) both;
+  animation: rise 0.9s var(--ease-institution) both;
   animation-delay: var(--intro-delay, 0ms);
+}
+
+/* Defer decorative globe motion on small viewports (LCP / main-thread). */
+@media (max-width: 639px) {
+  .animate-spin-slow,
+  .animate-spin-slower,
+  .animate-ping-soft {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

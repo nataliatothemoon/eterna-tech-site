@@ -27,17 +27,24 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
-    const rewrites = [
+    /**
+     * Proxy zone apps in `beforeFiles` so App Router RSC / prefetch
+     * requests are forwarded before this host tries to resolve the path
+     * (and 404). Default array rewrites run as afterFiles and break
+     * soft-nav RSC for the exact `/lingua-map` and `/dala-dari` roots.
+     * See next.js#69296.
+     */
+    const zoneApps = [
       { source: "/lingua-map", destination: `${linguaMapOrigin}/lingua-map` },
       { source: "/lingua-map/:path*", destination: `${linguaMapOrigin}/lingua-map/:path*` },
     ];
     if (dalaDariOrigin) {
-      rewrites.push(
+      zoneApps.push(
         { source: "/dala-dari", destination: `${dalaDariOrigin}/dala-dari` },
         { source: "/dala-dari/:path*", destination: `${dalaDariOrigin}/dala-dari/:path*` },
       );
     }
-    return rewrites;
+    return { beforeFiles: zoneApps };
   },
   async headers() {
     return [
@@ -56,6 +63,16 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+          },
+        ],
+      },
+      {
+        // Exact root + nested paths ( :path* alone can miss the bare /lingua-map ).
+        source: "/lingua-map",
+        headers: [
+          {
+            key: "Permissions-Policy",
+            value: "camera=(self), microphone=(), geolocation=(), interest-cohort=()",
           },
         ],
       },

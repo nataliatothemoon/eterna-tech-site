@@ -7,20 +7,26 @@ const sans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
   display: "swap",
+  preload: true,
 });
 
 const mono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  /** Labels only — keep off the LCP critical path. */
+  preload: false,
 });
 
 const serif = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
+  /** Normal only on the critical path; italic ships as a non-preloaded file. */
   style: ["normal", "italic"],
-  axes: ["opsz"],
+  weight: ["300", "400"],
   display: "swap",
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const title = "ETERNA — A long-term institution for the world’s medicinal knowledge";

@@ -113,7 +113,8 @@ export function Builds({ variant = "home" }: BuildsProps) {
                           height={item.thumbnail.height}
                           className="size-full object-cover object-top"
                           sizes="(max-width: 1024px) 92vw, 440px"
-                          priority={i === 0}
+                          /* Below the fold on mobile — do not contend with hero LCP. */
+                          priority={false}
                         />
                       ) : null}
                       {/* Scrim strictly in the bottom third — art stays clear above */}
