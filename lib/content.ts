@@ -280,7 +280,7 @@ export const builds = {
   eyebrow: "Tools",
   title: "What you can try today.",
   intro:
-    "Working proof first. Each tool is labelled by stage. Tongue analysis and Dala Dari are live when their origins are available.",
+    "We consolidate medicinal knowledge so we can build tools that help people. The richer and more accurate the data, the better those tools become. Here are early ones you can try today.",
   depthCta: { href: "/tools", label: "More about the tools" },
   items: [
     {
@@ -290,9 +290,15 @@ export const builds = {
       href: "/lingua-map",
       title: "Tongue analysis",
       homeSummary:
-        "Lingua Map: a guided tongue reading in Chinese medicine’s own terms. Educational, not a diagnosis.",
+        "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics. Educational, not a diagnosis.",
       summary:
         "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
+      thumbnail: {
+        src: "/media/tools/tongue-analysis.jpg",
+        alt: "Conceptual TCM tongue map used in Lingua Map tongue analysis",
+        width: 960,
+        height: 1200,
+      },
       points: [
         "Uses traditional Chinese medicine’s own terms, with a glossary.",
         "Output is educational and tradition-based. It is not a diagnosis.",
@@ -310,13 +316,19 @@ export const builds = {
       href: "/dala-dari",
       title: "Dala Dari",
       homeSummary:
-        "Kazakh ethnobotanical records with names, reported uses and sources kept distinct. Early and incomplete.",
+        "A living catalog of Kazakh plant knowledge — names, reported uses, and sources kept distinct. Early and iterating.",
       summary:
         "A database of Kazakh ethnobotanical knowledge, built to hold medicinal-plant records with their names, reported uses and sources kept distinct from one another.",
+      thumbnail: {
+        src: "/media/tools/dala-dari.jpg",
+        alt: "Wireframe globe marking the Kazakh steppe for Dala Dari",
+        width: 960,
+        height: 1200,
+      },
       points: [
         "Traditional use is kept separate from research findings.",
         "Records are attributed to their sources and communities.",
-        "Early and in development. Contents are not yet complete.",
+        "Early and iterating — scope grows as sources are added.",
       ],
       privacy:
         "Educational reference only. Nothing in it is medical advice, and no traditional use is presented as clinically proven.",
