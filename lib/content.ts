@@ -6,7 +6,7 @@
  *  - The Atlas is a long-term ambition, not an existing product.
  */
 
-export type StageId = "research" | "concept";
+export type StageId = "research" | "concept" | "prototype";
 
 export const stages: Record<StageId, { label: string; note: string }> = {
   research: {
@@ -16,6 +16,10 @@ export const stages: Record<StageId, { label: string; note: string }> = {
   concept: {
     label: "Concept stage",
     note: "Being defined. No working system exists yet.",
+  },
+  prototype: {
+    label: "Prototype",
+    note: "A working early build that can be tried. It is not clinically validated and is not medical advice.",
   },
 };
 
@@ -257,11 +261,67 @@ export const initiatives = {
 } as const;
 
 /* ------------------------------------------------------------------ */
+/* Flagship builds                                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Each build is a separate app served under this domain (see rewrites in
+ * next.config.ts). Dala Dari only links once DALA_DARI_ORIGIN is set; see
+ * `getBuildLinks` in lib/site.ts.
+ *
+ * TODO(natalia): confirm the privacy wording below, and the Dala Dari
+ * description, before launch.
+ */
+export const builds = {
+  index: "05",
+  eyebrow: "Flagship builds",
+  title: "Early working builds, shown at the stage they have actually reached.",
+  intro:
+    "Alongside the initiatives, ETERNA is building small, real tools to learn from. Each lives at its own address under eternalabs.tech and is labelled by stage.",
+  items: [
+    {
+      id: "lingua-map",
+      code: "BLD-01",
+      stage: "prototype",
+      href: "/lingua-map",
+      title: "Lingua Map",
+      summary:
+        "A guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
+      points: [
+        "Uses traditional Chinese medicine’s own terms, with a glossary.",
+        "Output is educational and tradition-based. It is not a diagnosis.",
+        "Does not claim clinical validation.",
+      ],
+      privacy:
+        "Privacy: your photo and answers are sent to an AI analysis service for that one request. Lingua Map has no accounts and does not store them. This website itself collects nothing.",
+      cta: "Open Lingua Map",
+    },
+    {
+      id: "dala-dari",
+      code: "BLD-02",
+      stage: "research",
+      href: "/dala-dari",
+      title: "Dala Dari",
+      summary:
+        "A database of Kazakh ethnobotanical knowledge, built to hold medicinal-plant records with their names, reported uses and sources kept distinct from one another.",
+      points: [
+        "Traditional use is kept separate from research findings.",
+        "Records are attributed to their sources and communities.",
+        "Early and in development. Contents are not yet complete.",
+      ],
+      privacy: "Educational reference only. Nothing in it is medical advice, and no traditional use is presented as clinically proven.",
+      cta: "Open Dala Dari",
+      pending: "Not yet public. This build will appear here when it is deployed.",
+    },
+  ],
+} as const;
+
+/* ------------------------------------------------------------------ */
 /* Methodology                                                         */
 /* ------------------------------------------------------------------ */
 
 export const methodology = {
-  index: "05",
+  index: "06",
   eyebrow: "Methodology",
   title: "Careful enough to be trusted by the people who hold the knowledge, and by those who test it.",
   intro:
@@ -333,7 +393,7 @@ export const methodology = {
   commitments: [
     "We do not claim a traditional remedy is clinically proven without appropriate evidence.",
     "We label prototypes and research-stage work as such.",
-    "We do not collect health information on this website.",
+    "We do not store health information. Lingua Map handles a photo and answers for a single request, and says so plainly.",
   ],
 } as const;
 
@@ -344,7 +404,7 @@ export const methodology = {
 export type HorizonIcon = "research" | "health" | "longitudinal" | "wearables";
 
 export const vision = {
-  index: "06",
+  index: "07",
   eyebrow: "Long-term vision",
   title: "A decades-long horizon, built from the foundation up.",
   intro:
@@ -401,7 +461,7 @@ export const vision = {
  * makes no biographical claims.
  */
 export const founder = {
-  index: "07",
+  index: "08",
   eyebrow: "Founder story",
   title: "Why this is being built.",
   role: "Founder, Eterna Tech",
@@ -417,7 +477,7 @@ export const founder = {
 /* ------------------------------------------------------------------ */
 
 export const newsletter = {
-  index: "08",
+  index: "09",
   eyebrow: "Follow the mission",
   title: "Follow the work as it unfolds.",
   body: "Occasional, considered updates on research, initiatives and milestones. No noise, and no health information requested, ever.",

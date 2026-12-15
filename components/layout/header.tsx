@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Mark, Wordmark } from "./logo";
-import { nav } from "@/lib/site";
+import type { NavItem } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
-export function Header() {
+export function Header({ nav }: { nav: readonly NavItem[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -40,7 +40,7 @@ export function Header() {
 
   // Collapse the menu if the viewport grows to the desktop layout.
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 1024px)");
+    const query = window.matchMedia("(min-width: 1280px)");
     const onChange = () => query.matches && setOpen(false);
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
@@ -74,13 +74,13 @@ export function Header() {
             <Wordmark />
           </a>
 
-          <nav aria-label="Primary" className="hidden lg:block">
+          <nav aria-label="Primary" className="hidden xl:block">
             <ul className="flex items-center gap-8">
               {nav.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-label text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
+                    className="text-label whitespace-nowrap text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
                   >
                     {item.label}
                   </a>
@@ -96,7 +96,7 @@ export function Header() {
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="-mr-2 grid size-11 place-items-center text-ivory-50 lg:hidden"
+            className="-mr-2 grid size-11 place-items-center text-ivory-50 xl:hidden"
           >
             {open ? <X className="size-5" strokeWidth={1.25} /> : <Menu className="size-5" strokeWidth={1.25} />}
           </button>
@@ -107,7 +107,7 @@ export function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="fixed inset-0 z-40 overflow-y-auto bg-ink-950/98 pt-16 backdrop-blur-xl lg:hidden"
+        className="fixed inset-0 z-40 overflow-y-auto bg-ink-950/98 pt-16 backdrop-blur-xl xl:hidden"
       >
         <nav aria-label="Mobile" className="mx-auto max-w-352 px-5 pb-12 pt-8 sm:px-8">
           <ul className="divide-y divide-ivory-50/10 border-y hairline">
