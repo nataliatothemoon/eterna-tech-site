@@ -1,16 +1,14 @@
 import type { NextConfig } from "next";
-
-const cleanOrigin = (value: string | undefined) => value?.trim().replace(/\/+$/, "") || undefined;
+import { resolveDalaDariOrigin, resolveLinguaMapOrigin } from "./lib/origins";
 
 /** Lingua Map v3 is built with basePath "/lingua-map", so paths are forwarded unchanged. */
-const linguaMapOrigin =
-  cleanOrigin(process.env.LINGUA_MAP_ORIGIN) ?? "https://lingua-map-v3.vercel.app";
+const linguaMapOrigin = resolveLinguaMapOrigin();
 
 /**
- * Dala Dari will be built with basePath "/dala-dari". Until DALA_DARI_ORIGIN is
- * set (see .env.example) no rewrite is registered and the path 404s.
+ * Dala Dari is built with basePath "/dala-dari". Defaults to the live
+ * kazakhtradmed-v2 deployment; override with DALA_DARI_ORIGIN (or `off`).
  */
-const dalaDariOrigin = cleanOrigin(process.env.DALA_DARI_ORIGIN);
+const dalaDariOrigin = resolveDalaDariOrigin();
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

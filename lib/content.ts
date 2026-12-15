@@ -305,7 +305,7 @@ export const initiatives = {
 /**
  * Each build is a separate app served under this domain (see rewrites in
  * next.config.ts). Dala Dari is omitted from the homepage until
- * DALA_DARI_ORIGIN is set; see `dalaDariEnabled` in lib/site.ts.
+ * Dala Dari is enabled by default (see `dalaDariEnabled` in lib/site.ts).
  *
  * TODO(natalia): confirm the privacy wording below, and the Dala Dari
  * description, before launch.

@@ -1,6 +1,8 @@
 /**
  * Global site configuration. Edit here, not in components.
  */
+import { resolveDalaDariOrigin } from "./origins";
+
 export const site = {
   name: "ETERNA",
   company: "Eterna Tech",
@@ -18,11 +20,11 @@ export const site = {
 } as const;
 
 /**
- * Base-path mounted builds (see rewrites in next.config.ts). Dala Dari is only
- * live once DALA_DARI_ORIGIN is set, so it is only linked then. Read at build
- * time on the server; do not call from client components.
+ * Base-path mounted builds (see rewrites in next.config.ts). Dala Dari
+ * defaults to the live kazakhtradmed-v2 origin; set DALA_DARI_ORIGIN=off to
+ * hide it. Read at build time on the server; do not call from client components.
  */
-export const dalaDariEnabled = Boolean(process.env.DALA_DARI_ORIGIN?.trim());
+export const dalaDariEnabled = Boolean(resolveDalaDariOrigin());
 
 export type NavItem = { href: string; label: string };
 

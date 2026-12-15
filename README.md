@@ -38,7 +38,7 @@ npx tsc --noEmit   # type check
 | --------------------------- | ------------------------ | -------------------------------------------------------- |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `hello@eternalabs.tech`  | Address used by the "Follow the mission" call to action. |
 | `LINGUA_MAP_ORIGIN`         | `https://lingua-map-v3.vercel.app` | Deployment that `/lingua-map` is rewritten to.   |
-| `DALA_DARI_ORIGIN`          | unset                    | Deployment that `/dala-dari` is rewritten to. Unset = no rewrite, no link, `/dala-dari` 404s. Build-time; redeploy after changing. |
+| `DALA_DARI_ORIGIN`          | `https://kazakhtradmed-v2.vercel.app` | Deployment that `/dala-dari` is rewritten to. Override to change origin, or set `off` to disable. Build-time; redeploy after changing. |
 
 Copy `.env.example` to `.env.local` to override. Other site-wide constants (name, domain, nav) live in `lib/site.ts`.
 
