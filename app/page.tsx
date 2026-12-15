@@ -1,14 +1,9 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
-import { Exists } from "@/components/sections/exists";
+import { Builds } from "@/components/sections/builds";
 import { Why } from "@/components/sections/why";
 import { Atlas } from "@/components/sections/atlas";
-import { Architecture } from "@/components/sections/architecture";
-import { Initiatives } from "@/components/sections/initiatives";
-import { Builds } from "@/components/sections/builds";
-import { Methodology } from "@/components/sections/methodology";
-import { Vision } from "@/components/sections/vision";
 import { Founder } from "@/components/sections/founder";
 import { Newsletter } from "@/components/sections/newsletter";
 import { getNav, site } from "@/lib/site";
@@ -36,21 +31,20 @@ const jsonLd = {
   ],
 };
 
+/**
+ * IA v2 home: H3 hero (one viewport) → Tools first → Mission → Atlas teaser
+ * → Founder teaser → Follow. Depth lives on /tools /atlas /method /founder.
+ */
 export default function HomePage() {
   return (
     <>
       <Header nav={getNav()} />
       <main id="main">
         <Hero />
-        <Exists />
+        <Builds variant="home" />
         <Why />
-        <Atlas />
-        <Architecture />
-        <Initiatives />
-        <Builds />
-        <Methodology />
-        <Vision />
-        <Founder />
+        <Atlas variant="teaser" />
+        <Founder variant="teaser" />
         <Newsletter />
       </main>
       <Footer />

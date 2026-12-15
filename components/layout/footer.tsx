@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Mark, Wordmark } from "./logo";
 import { Container } from "@/components/ui/container";
 import { Label } from "@/components/ui/label";
@@ -20,10 +21,10 @@ export function Footer() {
       <Container className="relative">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <a href="#top" className="inline-flex items-center gap-3 text-ivory-50" aria-label="ETERNA, back to top">
+            <Link href="/" className="inline-flex items-center gap-3 text-ivory-50" aria-label="ETERNA, back to top">
               <Mark className="size-8" />
               <Wordmark className="text-xl" />
-            </a>
+            </Link>
             <p className="mt-6 max-w-sm font-serif text-xl font-light leading-snug text-ivory-300">
               AI is the enabler. Knowledge is the foundation.
             </p>
@@ -34,21 +35,21 @@ export function Footer() {
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1">
               {getNav().map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
                     className="inline-flex min-h-11 items-center text-sm text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li>
-                <a
-                  href="#follow"
+                <Link
+                  href="/#follow"
                   className="inline-flex min-h-11 items-center text-sm text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
                 >
                   Follow
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>

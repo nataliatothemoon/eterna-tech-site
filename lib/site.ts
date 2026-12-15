@@ -36,12 +36,16 @@ export const contactEmailConfigured = Boolean(
   process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim(),
 );
 
+/**
+ * Nav order matches homepage scroll (IA v2). Absolute paths so subpages
+ * deep-link correctly. Method is a destination page, not a home band.
+ */
 export function getNav(): NavItem[] {
   return [
-    { href: "#why", label: "Mission" },
-    { href: "#tools", label: "Tools" },
-    { href: "#methodology", label: "Method" },
-    { href: "#atlas", label: "Atlas" },
-    { href: "#founder", label: "Founder" },
+    { href: "/#tools", label: "Tools" },
+    { href: "/#mission", label: "Mission" },
+    { href: "/#atlas", label: "Atlas" },
+    { href: "/#founder", label: "Founder" },
+    { href: "/method", label: "Method" },
   ];
 }

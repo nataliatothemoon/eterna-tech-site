@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Mark, Wordmark } from "./logo";
 import type { NavItem } from "@/lib/site";
@@ -64,26 +65,26 @@ export function Header({ nav }: { nav: readonly NavItem[] }) {
         )}
       >
         <div className="mx-auto flex h-16 w-full max-w-352 items-center justify-between px-5 sm:px-8 lg:px-12">
-          <a
-            href="#top"
+          <Link
+            href="/"
             onClick={close}
             aria-label="ETERNA, back to top"
             className="flex items-center gap-3 text-ivory-50"
           >
             <Mark />
             <Wordmark />
-          </a>
+          </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">
             <ul className="flex items-center gap-8">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
                     className="text-label inline-flex min-h-11 items-center whitespace-nowrap text-ivory-300 transition-colors duration-300 hover:text-ivory-50"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -113,14 +114,14 @@ export function Header({ nav }: { nav: readonly NavItem[] }) {
           <ul className="divide-y divide-ivory-50/10 border-y hairline">
             {nav.map((item, i) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   onClick={close}
                   className="flex items-baseline gap-5 py-5 text-ivory-50"
                 >
                   <span className="text-label text-sage-400">{String(i + 1).padStart(2, "0")}</span>
                   <span className="font-serif text-3xl font-light tracking-tight">{item.label}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
