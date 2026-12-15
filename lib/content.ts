@@ -65,11 +65,15 @@ export const why = {
   intro:
     "Medicinal knowledge was never held in one place. It lives in practice, in language, in family lines and in archives, and it is rarely connected to the research that could test it.",
   /**
-   * Personal root of the mission — framed as lived experience and family
-   * oral history, never as a clinical claim (see AGENTS.md).
+   * Personal root of the mission — kept for the founder section / depth pages.
+   * Not shown on the homepage Mission band (founder carries that story).
    */
   story:
     "Nineteen years of eczema resolved through TCM care. A great-great-grandmother’s arthritis salve lost because nobody wrote it down. That is why this work exists.",
+  quoteAttribution: "One of our founding principles",
+  /** Short heading above the homepage problem list. */
+  problemsEyebrow: "The problem",
+  problemsHeading: "Three problems we are solving.",
   /** Homepage shows at most three fractures; the rest stay available for depth. */
   homeFractureIds: ["oral", "archives", "language"] as const,
   fractures: [
@@ -119,7 +123,7 @@ export const atlas = {
   teaserTitle: "A living map of medicinal knowledge, still a concept.",
   teaserIntro:
     "Attributed, evidence-aware, and careful with each tradition’s own terms. Nothing is searchable or populated yet.",
-  depthCta: { href: "/atlas", label: "Open the Atlas ambition" },
+  depthCta: { href: "/atlas", label: "Long-term vision" },
   principles: [
     {
       title: "Connected, not collapsed",
@@ -301,21 +305,21 @@ export const builds = {
       href: "/lingua-map",
       title: "Tongue analysis",
       homeSummary:
-        "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics.",
-      /** Overlay in the polaroid bottom third: ~65% at rest → 100% on hover. */
+        "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics. Educational, not a diagnosis.",
+      /** Overlay on the archive plate: readable at rest → steps up on hover. */
       homeOverlay:
-        "Educational TCM report from an integral diagnostic. A photo, a few questions, a clear reading.",
+        "An educational tongue analysis tool that gives a comprehensive report based on an integral element of TCM diagnostics. Educational, not a diagnosis.",
       /** One inviting line under the title on the homepage cards. */
-      homeInvite: "A photo, a few questions, and a clear educational reading. Try it.",
+      homeInvite: "A photo, a few questions, and a clear educational reading.",
       summary:
         "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
-      /** Light still: ink caption on paper, no dark scrim. */
-      thumbnailTone: "light" as const,
+      /** Dark tea-stained archive plate: ivory caption, soft scrim. */
+      thumbnailTone: "archive" as const,
       thumbnail: {
-        src: "/media/tools/lingua-tongue-chart-v6.jpg",
-        alt: "Antique-style tongue diagnostic chart with organ zones on aged paper",
+        src: "/media/tools/lingua-tongue-chart-v7.jpg",
+        alt: "Antique archive tongue zonal chart on tea-stained paper",
         width: 1200,
-        height: 1500,
+        height: 1200,
       },
       points: [
         "Uses traditional Chinese medicine’s own terms, with a glossary.",
@@ -334,19 +338,19 @@ export const builds = {
       href: "/dala-dari",
       title: "Dala Dari",
       homeSummary:
-        "A living catalog of Kazakh plant knowledge: names, reported uses, and sources kept distinct. Early and iterating.",
+        "A living catalog of Kazakh plant knowledge — early and iterating. Step in and explore what’s already cited.",
       homeOverlay:
-        "A living catalog of Kazakh plant knowledge. Early, curious, and still iterating.",
+        "A living catalog of Kazakh plant knowledge — early and iterating. Step in and explore what’s already cited.",
       homeInvite: "Browse early plant records: names, reported uses, sources kept distinct.",
       summary:
         "A database of Kazakh ethnobotanical knowledge, built to hold medicinal-plant records with their names, reported uses and sources kept distinct from one another.",
-      /** Photo still: dark bottom scrim + ivory caption. */
-      thumbnailTone: "photo" as const,
+      /** Dark tea-stained archive plate: ivory caption, soft scrim. */
+      thumbnailTone: "archive" as const,
       thumbnail: {
-        src: "/media/tools/dala-dari-v2.jpg",
-        alt: "Golden steppe field at sunset, atmosphere for Dala Dari",
+        src: "/media/tools/dala-dari-artemisia-v1.jpg",
+        alt: "Antique herbarium plate of Artemisia frigida on tea-stained paper",
         width: 1200,
-        height: 1500,
+        height: 1200,
       },
       points: [
         "Traditional use is kept separate from research findings.",
@@ -558,7 +562,6 @@ export const newsletter = {
 
 /** Short method link used on the homepage Mission band. */
 export const methodTeaser = {
-  line: "How we label evidence: traditional use through validated intervention.",
   cta: { href: "/method", label: "Read the method" },
 } as const;
 

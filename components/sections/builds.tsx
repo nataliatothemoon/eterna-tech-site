@@ -10,33 +10,16 @@ import { dalaDariEnabled } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 type BuildsProps = {
-  /** Homepage: polaroid media cards. Subpage: full privacy + points. */
+  /** Homepage: archive-plate media cards. Subpage: full privacy + points. */
   variant?: "home" | "full";
 };
-
-/** Film sprocket holes along a polaroid edge — Forma-adjacent analog framing. */
-function FilmSprockets({ side }: { side: "left" | "right" }) {
-  return (
-    <div
-      aria-hidden
-      className={cn(
-        "absolute top-3 bottom-12 flex w-3 flex-col justify-between py-1",
-        side === "left" ? "left-1.5" : "right-1.5",
-      )}
-    >
-      {Array.from({ length: 8 }).map((_, i) => (
-        <span key={i} className="mx-auto block h-2.5 w-2 rounded-[1px] bg-ink-950/80" />
-      ))}
-    </div>
-  );
-}
 
 /** Ghost Open affordance — visual only when the whole card is the link. */
 function OpenAffordance({ label }: { label: string }) {
   return (
     <span
       aria-hidden
-                    className="text-label inline-flex w-full items-center justify-between gap-6 border border-ivory-50/25 px-5 py-3.5 text-ivory-100 transition-colors duration-500 group-hover:border-ivory-50/60 group-hover:bg-ivory-50/5 group-focus-within:border-ivory-50/60 sm:w-auto sm:min-w-44 sm:self-start"
+      className="text-label inline-flex w-full items-center justify-between gap-6 border border-ivory-50/25 px-5 py-3.5 text-ivory-100 transition-colors duration-500 group-hover:border-ivory-50/60 group-hover:bg-ivory-50/5 group-focus-within:border-ivory-50/60 sm:w-auto sm:min-w-44 sm:self-start"
     >
       <span>{label}</span>
       <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} />
@@ -66,7 +49,6 @@ export function Builds({ variant = "home" }: BuildsProps) {
       >
         {items.map((item, i) => {
           const invite = item.homeInvite;
-          const lightStill = item.thumbnailTone === "light";
 
           if (full) {
             return (
@@ -116,77 +98,48 @@ export function Builds({ variant = "home" }: BuildsProps) {
                 aria-labelledby={`${item.id}-title`}
                 className="group flex h-full w-full flex-col outline-none"
               >
-                {/* One shared column width: polaroid flush with badge/title/Open */}
-                <div className="relative w-full">
-                  <div className="relative border border-ivory-50/18 bg-ivory-100/92 p-3 pb-11 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.85)] sm:p-3.5 sm:pb-12">
-                    <FilmSprockets side="left" />
-                    <FilmSprockets side="right" />
-                    <div
-                      className={cn(
-                        "relative aspect-[4/5] overflow-hidden",
-                        lightStill ? "bg-[#ece4d4]" : "bg-ink-950",
-                      )}
-                    >
+                {/* Quiet dark archive frame — square plate, edge-to-edge art */}
+                <div className="relative w-full max-w-[18.5rem] sm:max-w-[20rem]">
+                  <div className="relative border border-[#5a4a38]/55 bg-[#2a2218] p-1.5 shadow-[0_14px_40px_-24px_rgba(0,0,0,0.9)] sm:p-2">
+                    <div className="relative aspect-square overflow-hidden bg-[#1a1510]">
                       {item.thumbnail ? (
                         <Image
                           src={item.thumbnail.src}
                           alt={item.thumbnail.alt}
                           width={item.thumbnail.width}
                           height={item.thumbnail.height}
-                          className={cn(
-                            "size-full",
-                            lightStill ? "object-cover object-[center_18%] scale-[1.06]" : "object-cover object-center",
-                          )}
-                          sizes="(max-width: 1024px) 90vw, 36vw"
+                          className="size-full object-cover object-center"
+                          sizes="(max-width: 640px) 74vw, 320px"
                           priority={i === 0}
                         />
                       ) : null}
-                      {/* Photo stills keep a dark scrim; light paper charts do not. */}
-                      {!lightStill ? (
-                        <div
-                          aria-hidden
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,rgba(6,8,7,0.97)_0%,rgba(6,8,7,0.88)_32%,rgba(6,8,7,0.55)_58%,rgba(6,8,7,0.18)_82%,transparent_100%)]"
-                        />
-                      ) : null}
+                      {/* Soft bottom scrim so overlay stays readable on paper grain */}
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-[linear-gradient(to_top,rgba(14,11,8,0.92)_0%,rgba(14,11,8,0.72)_34%,rgba(14,11,8,0.32)_68%,transparent_100%)]"
+                      />
                       {"homeOverlay" in item && item.homeOverlay ? (
                         <p
                           className={cn(
-                            "absolute inset-x-4 bottom-4 z-10 max-w-[22rem] font-serif text-[0.95rem] font-light leading-snug tracking-[-0.01em] text-pretty",
-                            "motion-safe:transition-colors motion-safe:duration-500",
-                            "sm:inset-x-5 sm:bottom-5 sm:text-[1.02rem]",
-                            lightStill
-                              ? cn(
-                                  /* Ink on paper: muted warm grey-brown → full dark ink */
-                                  "text-[#1a1612]",
-                                  "[@media(hover:hover)]:text-[#7a7166]",
-                                  "[@media(hover:hover)]:group-hover:text-[#1a1612]",
-                                  "[@media(hover:hover)]:group-focus-visible:text-[#1a1612]",
-                                )
-                              : cn(
-                                  /* Ivory on photo scrim: ~65% → 100% */
-                                  "text-ivory-50",
-                                  "[@media(hover:hover)]:opacity-[0.65]",
-                                  "[@media(hover:hover)]:group-hover:opacity-100",
-                                  "[@media(hover:hover)]:group-focus-visible:opacity-100",
-                                ),
+                            "absolute inset-x-3 bottom-3 z-10 max-w-[17rem] font-serif text-[0.88rem] font-light leading-snug tracking-[-0.01em] text-pretty text-ivory-50",
+                            "drop-shadow-[0_1px_1px_rgba(0,0,0,0.55)]",
+                            "motion-safe:transition-opacity motion-safe:duration-500",
+                            "sm:inset-x-3.5 sm:bottom-3.5 sm:text-[0.92rem]",
+                            /* Readable at rest; steps up on hover/focus */
+                            "opacity-[0.88]",
+                            "[@media(hover:hover)]:opacity-[0.78]",
+                            "[@media(hover:hover)]:group-hover:opacity-100",
+                            "[@media(hover:hover)]:group-focus-visible:opacity-100",
                           )}
                         >
                           {item.homeOverlay}
                         </p>
                       ) : null}
                     </div>
-                    <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 sm:inset-x-3.5 sm:bottom-3.5">
-                      <span className="text-label text-[0.72rem] font-medium tracking-[0.14em] text-[#0a0c0a]">
-                        {item.title}
-                      </span>
-                      <span className="text-label text-[0.72rem] font-medium tracking-[0.14em] text-[#0a0c0a]">
-                        {item.code}
-                      </span>
-                    </div>
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-1 flex-col sm:mt-9">
+                <div className="mt-7 flex flex-1 flex-col sm:mt-8">
                   <div className="min-h-7">
                     <StageBadge stage={item.stage} />
                   </div>
