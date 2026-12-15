@@ -27,18 +27,32 @@ export const stages: Record<StageId, { label: string; note: string }> = {
 /* Hero                                                                */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Hero mission line options (Natalia review). Option A ships in the UI;
+ * B and C are listed in the PR for her pick. All hedged for AGENTS.md
+ * (pathways / options, not claimed cures).
+ *
+ * A (default): punchy ancient-meets-modern + autonomy
+ * B: fuller mission triad (preserve / consolidate / patient path)
+ * C: autonomy-first cut
+ */
+export const heroMissionOptions = {
+  A: "Preserve ancient medicinal knowledge before it vanishes — and build tools so people anywhere can find pathways that fit their body, restoring medical autonomy without overclaiming.",
+  B: "Preserve ancient medicinal knowledge before it vanishes, consolidate deep local knowledge for modern use, and give people anywhere a path to options that may fit their body — restoring medical autonomy, never inventing what was never known.",
+  C: "Ancient knowledge. Modern tools. Keep medicinal wisdom from being lost across borders, and open honest educational pathways so people can find what fits their body.",
+} as const;
+
 export const hero = {
   eyebrow: "A long-term knowledge institution",
-  mission:
-    "Medicinal knowledge that lives in people, plants and languages — preserved with provenance, structured for research, never flattened into one system.",
+  mission: heroMissionOptions.A,
   support:
-    "From a working tongue-reading prototype to an Atlas that is still only a concept: build what can be tried, label what cannot.",
+    "We consolidate deep local knowledge for modern use. Early tools you can try; an Atlas that is still only a concept.",
   principle: ["AI is the enabler.", "Knowledge is the foundation."],
-  primaryCta: { href: "#exists", label: "See what exists today" },
-  secondaryCta: { href: "/lingua-map", label: "Open Lingua Map" },
+  primaryCta: { href: "#founder", label: "Read our story" },
+  secondaryCta: { href: "#tools", label: "Explore the tools" },
   meta: [
     { label: "Stage", value: "Research and early prototypes" },
-    { label: "Open now", value: "Lingua Map prototype" },
+    { label: "Open now", value: "Tongue analysis prototype" },
     { label: "Atlas", value: "Concept — coming soon" },
     { label: "Standard", value: "Evidence labelled, never overstated" },
   ],
@@ -56,10 +70,10 @@ export const exists = {
     {
       id: "lingua-map",
       stage: "prototype" as const,
-      title: "Lingua Map",
-      body: "A guided reading of the tongue in the language of Chinese medicine. Educational, not a diagnosis.",
+      title: "Tongue analysis",
+      body: "A guided reading of the tongue in the language of Chinese medicine (Lingua Map). Educational, not a diagnosis.",
       href: "/lingua-map",
-      cta: "Open Lingua Map",
+      cta: "Open tongue analysis",
     },
     {
       id: "kazakh",
@@ -302,27 +316,27 @@ export const initiatives = {
  */
 export const builds = {
   index: "05",
-  eyebrow: "Flagship builds",
-  title: "Early working builds, shown at the stage they have actually reached.",
+  eyebrow: "Tools",
+  title: "Early tools, shown at the stage they have actually reached.",
   intro:
-    "Small, real tools that test parts of the Atlas architecture. Each is labelled by stage. Dala Dari appears here only when it is publicly deployed.",
+    "Small, real tools that test parts of the Atlas architecture. Each is labelled by stage. The tongue analysis prototype is live; Dala Dari appears here only when it is publicly deployed.",
   items: [
     {
       id: "lingua-map",
       code: "BLD-01",
       stage: "prototype",
       href: "/lingua-map",
-      title: "Lingua Map",
+      title: "Tongue analysis",
       summary:
-        "A guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
+        "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
       points: [
         "Uses traditional Chinese medicine’s own terms, with a glossary.",
         "Output is educational and tradition-based. It is not a diagnosis.",
         "Does not claim clinical validation.",
       ],
       privacy:
-        "Privacy: your photo and answers are sent for that one request and are not stored. Lingua Map has no accounts. This website itself collects nothing.",
-      cta: "Open Lingua Map",
+        "Privacy: your photo and answers are sent for that one request and are not stored. The tool has no accounts. This website itself collects nothing.",
+      cta: "Open tongue analysis",
       requiresOrigin: false,
     },
     {

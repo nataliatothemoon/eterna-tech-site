@@ -37,11 +37,9 @@ export const contactEmailConfigured = Boolean(
 export function getNav(): NavItem[] {
   return [
     { href: "#why", label: "Mission" },
-    { href: "#atlas", label: "Atlas" },
-    { href: "#builds", label: "Work" },
-    { href: "/lingua-map", label: "Lingua Map" },
-    ...(dalaDariEnabled ? [{ href: "/dala-dari", label: "Dala Dari" }] : []),
+    { href: "#tools", label: "Tools" },
     { href: "#methodology", label: "Method" },
+    { href: "#atlas", label: "Atlas" },
     { href: "#founder", label: "Founder" },
   ];
 }

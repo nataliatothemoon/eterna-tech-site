@@ -12,9 +12,9 @@ export function Builds() {
   );
 
   return (
-    <Section id="builds" labelledBy="builds-title">
+    <Section id="tools" labelledBy="tools-title">
       <SectionHeader
-        id="builds-title"
+        id="tools-title"
         index={builds.index}
         eyebrow={builds.eyebrow}
         title={builds.title}
