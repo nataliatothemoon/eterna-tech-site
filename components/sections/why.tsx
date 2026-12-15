@@ -37,7 +37,10 @@ export function Why() {
                 <Label>ETERNA, founding principle</Label>
               </figcaption>
             </figure>
-            <p className="mt-10 border-t hairline pt-7 font-serif text-lg font-light leading-snug text-ivory-100 sm:text-xl">
+            <p className="mt-10 border-t hairline pt-7 font-serif text-lg font-light leading-snug text-ivory-200 sm:text-xl">
+              {why.story}
+            </p>
+            <p className="mt-6 font-serif text-lg font-light leading-snug text-ivory-100 sm:text-xl">
               {why.pivot[0]} <span className="text-ivory-50">{why.pivot[1]}</span>
             </p>
             <div className="mt-8">

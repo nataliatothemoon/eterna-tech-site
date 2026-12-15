@@ -28,22 +28,27 @@ export const stages: Record<StageId, { label: string; note: string }> = {
 /* ------------------------------------------------------------------ */
 
 /**
- * Hero mission line options (Natalia review). H3 ships in the UI
- * (IA v2 pick). Prior options retained for reference. Hedged for AGENTS.md
- * (pathways / options, not claimed cures).
+ * Hero mission line options (Natalia review). Release candidate uses the
+ * option C opening (“Ancient knowledge. Modern tools.”) with her
+ * richest-database support line. Hedged for AGENTS.md (pathways / options,
+ * not claimed cures).
  */
 export const heroMissionOptions = {
   A: "Preserve ancient medicinal knowledge before it vanishes — and build tools so people anywhere can find pathways that fit their body, restoring medical autonomy without overclaiming.",
   B: "Preserve ancient medicinal knowledge before it vanishes, consolidate deep local knowledge for modern use, and give people anywhere a path to options that may fit their body — restoring medical autonomy, never inventing what was never known.",
-  C: "Ancient knowledge. Modern tools. Keep medicinal wisdom from being lost across borders, and open honest educational pathways so people can find what fits their body.",
-  /** H3 — full-bleed manifesto (~18 words). */
+  /** Punchy option C opening — ships as the hero display line. */
+  C: "Ancient knowledge. Modern tools.",
+  CFull:
+    "Ancient knowledge. Modern tools. Keep medicinal wisdom from being lost across borders, and open honest educational pathways so people can find what fits their body.",
+  /** Prior H3 manifesto — retained for reference. */
   H3: "Preserve medicinal knowledge before it vanishes — restore people’s path to options that fit their body.",
 } as const;
 
 export const hero = {
-  eyebrow: "Knowledge institution",
-  mission: heroMissionOptions.H3,
-  support: "AI is the enabler. Knowledge is the foundation.",
+  eyebrow: "A living knowledge atlas",
+  mission: heroMissionOptions.C,
+  support:
+    "We're on a mission to build the world's richest database for non-western medicinal technology.",
   /** Tools first after hero — manifesto stays one viewport; story lands later. */
   primaryCta: { href: "/#tools", label: "Explore the tools" },
   secondaryCta: { href: "/#founder", label: "Read our story" },
@@ -59,6 +64,12 @@ export const why = {
   title: "Humanity has spent millennia learning about medicine. Much of it is scattered, unrecorded, or at risk.",
   intro:
     "Medicinal knowledge was never held in one place. It lives in practice, in language, in family lines and in archives, and it is rarely connected to the research that could test it.",
+  /**
+   * Personal root of the mission — framed as lived experience and family
+   * oral history, never as a clinical claim (see AGENTS.md).
+   */
+  story:
+    "Nineteen years of eczema resolved through TCM care. A great-great-grandmother’s arthritis salve lost because nobody wrote it down. That is why this work exists.",
   /** Homepage shows at most three fractures; the rest stay available for depth. */
   homeFractureIds: ["oral", "archives", "language"] as const,
   fractures: [
@@ -294,11 +305,14 @@ export const builds = {
       /** Overlay in the polaroid bottom third — grey → opaque on hover. */
       homeOverlay:
         "Educational TCM report from an integral diagnostic — a photo, a few questions, a clear reading.",
+      /** One inviting line under the title on the homepage cards. */
+      homeInvite:
+        "A photo, a few questions, and a clear educational reading — try it.",
       summary:
         "Lingua Map: a guided reading of the tongue in the tradition of Chinese medicine, where the tongue is viewed as a map of the body. A photo, a short intake and a few tailored follow-up questions lead to an educational report.",
       thumbnail: {
-        src: "/media/tools/tongue-analysis-v2.jpg",
-        alt: "Lingua Map v3 product hero — tongue analysis, made simple",
+        src: "/media/tools/lingua-tongue-zone-v3.jpg",
+        alt: "Tongue-zone map with heart, lung, spleen, stomach, kidney and bladder regions",
         width: 1200,
         height: 1500,
       },
@@ -322,6 +336,8 @@ export const builds = {
         "A living catalog of Kazakh plant knowledge — names, reported uses, and sources kept distinct. Early and iterating.",
       homeOverlay:
         "A living catalog of Kazakh plant knowledge — early, curious, and still iterating.",
+      homeInvite:
+        "Browse early plant records — names, reported uses, sources kept distinct.",
       summary:
         "A database of Kazakh ethnobotanical knowledge, built to hold medicinal-plant records with their names, reported uses and sources kept distinct from one another.",
       thumbnail: {
@@ -471,9 +487,12 @@ export const vision = {
 /* ------------------------------------------------------------------ */
 
 /**
- * Founder copy drawn from Natalia’s own founder context. Medical language is
- * framed as personal experience and family oral history, never as clinical claims.
- * Portrait: public/media/founder/natalia-founder.jpg (cinematic treatment).
+ * Founder copy drawn from Natalia’s Forma application answers and founder
+ * context. Medical language is personal experience and family oral history —
+ * never clinical claims. Portrait: public/media/founder/natalia-founder.jpg.
+ *
+ * Homepage carries a real story band (shortened). `/founder` keeps the same
+ * paragraphs for now; Natalia will expand that page later.
  */
 export const founder = {
   index: "04",
@@ -487,8 +506,17 @@ export const founder = {
     width: 2592,
     height: 1944,
   },
-  teaserParagraphs: 2,
-  depthCta: { href: "/founder", label: "Read the full story" },
+  depthCta: { href: "/founder", label: "More on the founder page" },
+  /**
+   * Homepage story — shorter than the archive paragraphs, still the real arc:
+   * eczema → TCM; lost salve; decades-long vision.
+   */
+  homeParagraphs: [
+    "I grew up with severe chronic eczema from birth until I was nineteen. Western medicine could not name a cause or a cure; I was told I would need steroids for life. At its worst I could not wear clothes, and I left engineering school for a gap semester. A chance conversation at a ramen shop led me to a traditional Chinese medicine practitioner. Under that care, my eczema resolved. That is my experience — not a claim about any tradition — and it is why I care about diagnostics that surface other pathways when someone is told there is no hope.",
+    "The deeper root is older than my skin. My great-great-grandmother was a traditional medicine woman in the Polish mountains. Family memory holds that she made a salve that eased arthritis across three villages. She died, and no one wrote the formula down. Knowledge that lives only in people can vanish in a generation. That loss is what ETERNA exists to slow.",
+    "I am building this for decades, not months: preserve and structure traditional medicinal knowledge with modern tools, so people with severe chronic illness can find orientation when they are told there is none — without replacing licensed care, and without inventing what was never recorded. AI makes the reading newly possible. The work that matters most is still slow and human.",
+  ],
+  /** Full /founder page — same story for now; expand later (timeline, photos). */
   paragraphs: [
     "I grew up with severe chronic eczema, from birth until I was nineteen. Western medicine could not name a cause or a cure, and I was told I would need steroids for life. At its worst I could not wear clothes, and I took a gap semester from engineering school. A chance conversation at a ramen shop led me to a traditional Chinese medicine practitioner; under that care, my eczema resolved. That is my experience — not a general claim about any tradition — and it is why I care about diagnostics that surface other pathways when someone is told there is no hope.",
     "The deeper root is older than my skin. My great-great-grandmother was a traditional medicine woman in the Polish mountains. Family memory holds that she made a salve that eased arthritis across three villages. She died, and no one wrote the formula down. Knowledge that lives only in people can vanish in a generation. That loss is what ETERNA exists to slow: preserve, attribute and structure medicinal knowledge before it disappears, without inventing what was never recorded.",

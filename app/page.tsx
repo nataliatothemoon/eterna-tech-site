@@ -32,8 +32,8 @@ const jsonLd = {
 };
 
 /**
- * IA v2 home: H3 hero (one viewport) → Tools first → Mission → Atlas teaser
- * → Founder teaser → Follow. Depth lives on /tools /atlas /method /founder.
+ * IA v2 home: manifesto hero → Tools → Mission → Atlas teaser → Founder
+ * story band → Follow. Depth lives on /tools /atlas /method /founder.
  */
 export default function HomePage() {
   return (
@@ -44,7 +44,7 @@ export default function HomePage() {
         <Builds variant="home" />
         <Why />
         <Atlas variant="teaser" />
-        <Founder variant="teaser" />
+        <Founder />
         <Newsletter />
       </main>
       <Footer />

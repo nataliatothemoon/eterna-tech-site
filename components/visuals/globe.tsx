@@ -155,32 +155,47 @@ export function Globe({ className }: { className?: string }) {
           />
           <circle cx={fmt(kz.x)} cy={fmt(kz.y)} r="2.1" fill="#f5f0e4" />
           <circle cx={fmt(kz.x)} cy={fmt(kz.y)} r="5.2" stroke="#f5f0e4" strokeOpacity="0.6" strokeWidth="0.35" />
+          {/* Callout points left (toward composition center) so labels stay inside the hero clip. */}
           <path
-            d={`M${fmt(kz.x + 4)} ${fmt(kz.y - 4)}L${fmt(kz.x + 22)} ${fmt(kz.y - 22)}H${fmt(kz.x + 52)}`}
+            d={`M${fmt(kz.x - 4)} ${fmt(kz.y - 4)}L${fmt(kz.x - 22)} ${fmt(kz.y - 22)}H${fmt(kz.x - 58)}`}
             stroke="#f5f0e4"
             strokeOpacity="0.55"
             strokeWidth="0.35"
           />
           <text
-            x={fmt(kz.x + 24)}
+            x={fmt(kz.x - 60)}
             y={fmt(kz.y - 25)}
             fill="#f5f0e4"
             fillOpacity="0.85"
             fontSize="3.4"
             letterSpacing="0.5"
-            className="font-mono max-sm:hidden"
+            textAnchor="end"
+            className="font-mono"
           >
             48.0°N 68.0°E
           </text>
           <text
-            x={fmt(kz.x + 24)}
+            x={fmt(kz.x - 60)}
             y={fmt(kz.y - 17.6)}
             fill="#9db3a1"
             fontSize="2.9"
-            letterSpacing="0.45"
-            className="font-mono max-sm:hidden"
+            letterSpacing="0.4"
+            textAnchor="end"
+            className="font-mono"
           >
-            KAZAKH PLANTS · RESEARCH STAGE
+            KAZAKH PLANTS
+          </text>
+          <text
+            x={fmt(kz.x - 60)}
+            y={fmt(kz.y - 12.2)}
+            fill="#9db3a1"
+            fillOpacity="0.85"
+            fontSize="2.7"
+            letterSpacing="0.4"
+            textAnchor="end"
+            className="font-mono"
+          >
+            RESEARCH STAGE
           </text>
         </g>
       ) : null}

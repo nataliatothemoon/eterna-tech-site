@@ -26,7 +26,7 @@ export function Footer() {
               <Wordmark className="text-xl" />
             </Link>
             <p className="mt-6 max-w-sm font-serif text-xl font-light leading-snug text-ivory-300">
-              AI is the enabler. Knowledge is the foundation.
+              {site.tagline}
             </p>
           </div>
 
