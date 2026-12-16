@@ -109,28 +109,47 @@ export const why = {
 /* ------------------------------------------------------------------ */
 
 /**
- * Separate band under Mission. Three hopes from Natalia’s writing,
- * each with one concrete grounding line (not the Founder essay).
+ * Separate band under Mission. Each item: one personal grounding line from
+ * Natalia’s writing, then an honest pointer to what exists on the site today.
+ * Full story stays in the Founder band.
  */
 export const problems = {
   index: "03",
   eyebrow: "Problems",
-  title: "Three stakes in the real world.",
+  title: "What's at stake.",
   items: [
     {
       id: "wisdom",
       title: "Generational wisdom disappears",
-      body: "A medicine woman in the Beskid mountains held local healing knowledge. When she died, most of it was never written down.",
+      grounding:
+        "Her great-great-grandmother was a medicine woman in the Beskid Niski mountains. The knowledge was oral. It died with her.",
+      action: {
+        label: "Dala Dari",
+        href: "/dala-dari",
+        line: "A living catalog that writes plant knowledge down so it is not only oral.",
+      },
     },
     {
       id: "chance",
       title: "Care still depends on chance",
-      body: "Life-saving treatment should not rely on chance encounters.",
+      grounding:
+        "The care that ended her lifelong eczema reached her through a chance conversation in a ramen shop.",
+      action: {
+        label: "Lingua Map",
+        href: "/lingua-map",
+        line: "A traditional diagnostic lens you can open without waiting for a tip.",
+      },
     },
     {
       id: "perspectives",
       title: "Patients see too few perspectives",
-      body: "Access to more than one medicinal tradition widens what someone can find when a single system has run out of options.",
+      grounding:
+        "Her doctors said lifelong steroids were the only option left. Another tradition treated the eczema as a symptom of root causes.",
+      action: {
+        label: "Atlas",
+        href: "/atlas",
+        line: "A long-term ambition to connect traditions without collapsing them. Still a concept.",
+      },
     },
   ],
 } as const;

@@ -1,11 +1,12 @@
+import { ArrowRight } from "lucide-react";
 import { Section, SectionHeader } from "@/components/ui/section";
-import { Reveal } from "@/components/ui/reveal";
 import { Label } from "@/components/ui/label";
 import { problems } from "@/lib/content";
 
 /**
- * Homepage Problems — how the mission plays out in the real world.
- * One concrete line per item; Founder keeps the full story.
+ * Homepage Problems — real-world stakes + honest pointers to live work.
+ * No scroll-reveal on the items: content must paint even when below the fold
+ * (screenshots, print, reduced motion, JS-less).
  */
 export function Problems() {
   return (
@@ -18,21 +19,33 @@ export function Problems() {
         className="max-w-3xl"
       />
 
-      <ol className="mt-14 border-t hairline sm:mt-16">
+      <ol className="mt-14 grid gap-4 sm:mt-16 lg:grid-cols-3 lg:gap-0 lg:border-t lg:border-ivory-50/12">
         {problems.items.map((item, i) => (
-          <li key={item.id} className="border-b hairline">
-            <Reveal
-              delay={i * 70}
-              className="grid gap-3 py-9 sm:grid-cols-[5rem_minmax(0,14rem)_1fr] sm:items-baseline sm:gap-x-10 sm:py-11 lg:grid-cols-[5rem_minmax(0,18rem)_1fr]"
-            >
-              <Label className="text-sage-400">{String(i + 1).padStart(2, "0")}</Label>
-              <h3 className="font-serif text-[clamp(1.35rem,2vw,1.7rem)] font-normal leading-snug text-ivory-50">
-                {item.title}
-              </h3>
-              <p className="max-w-xl text-base leading-relaxed text-ivory-300 sm:text-[1.05rem]">
-                {item.body}
-              </p>
-            </Reveal>
+          <li
+            key={item.id}
+            className="flex h-full flex-col border border-ivory-50/12 p-7 sm:p-8 lg:border-0 lg:border-r lg:border-ivory-50/12 lg:px-8 lg:py-10 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
+          >
+            <Label className="text-sage-400">{String(i + 1).padStart(2, "0")}</Label>
+            <h3 className="mt-5 font-serif text-[clamp(1.4rem,1.8vw,1.75rem)] font-normal leading-snug text-ivory-50 text-balance">
+              {item.title}
+            </h3>
+            <p className="mt-4 text-[0.95rem] leading-relaxed text-ivory-200 sm:text-base">
+              {item.grounding}
+            </p>
+            <div className="mt-auto border-t border-ivory-50/12 pt-5 sm:pt-6">
+              <p className="text-sm leading-relaxed text-ivory-300">{item.action.line}</p>
+              <a
+                href={item.action.href}
+                className="text-label group mt-4 inline-flex min-h-11 items-center gap-2 text-ivory-50 transition-colors hover:text-sage-300"
+              >
+                {item.action.label}
+                <ArrowRight
+                  aria-hidden
+                  className="size-3.5 transition-transform duration-500 group-hover:translate-x-1"
+                  strokeWidth={1.5}
+                />
+              </a>
+            </div>
           </li>
         ))}
       </ol>

@@ -33,9 +33,13 @@ export function Why() {
         </Reveal>
 
         <Reveal delay={160} className="mt-14 flex flex-col gap-8 border-t hairline pt-10 sm:mt-16 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:pt-12">
-          <p className="max-w-md font-serif text-[clamp(1.25rem,2vw,1.55rem)] font-light leading-snug text-ivory-200">
-            {why.pivot[0]}{" "}
-            <span className="text-ivory-50">{why.pivot[1]}</span>
+          {/* Break between the two sentences so “foundation.” never orphans. */}
+          <p className="max-w-xl font-serif text-[clamp(1.25rem,2vw,1.55rem)] font-light leading-snug text-ivory-200">
+            <span className="block sm:inline sm:whitespace-nowrap">{why.pivot[0]}</span>
+            <span className="mt-1 block text-ivory-50 sm:mt-0 sm:inline sm:whitespace-nowrap">
+              {" "}
+              {why.pivot[1]}
+            </span>
           </p>
           <ButtonLink href={methodTeaser.cta.href} className="shrink-0 self-start sm:self-auto">
             {methodTeaser.cta.label}
