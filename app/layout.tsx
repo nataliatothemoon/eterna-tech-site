@@ -23,7 +23,8 @@ const serif = Newsreader({
   subsets: ["latin"],
   /** Normal only on the critical path; italic ships as a non-preloaded file. */
   style: ["normal", "italic"],
-  weight: ["300", "400"],
+  /** 700 for Problems closing lead (clear bold vs regular continuation). */
+  weight: ["300", "400", "700"],
   display: "swap",
   preload: true,
   adjustFontFallback: true,

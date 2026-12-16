@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { Label } from "@/components/ui/label";
 import { problems } from "@/lib/content";
-import { cn } from "@/lib/cn";
 
 /**
  * Homepage Problems — dark archive plate + equal stacked stakes.
@@ -33,10 +32,10 @@ export function Problems() {
             ))}
           </ol>
 
-          <p className="mt-10 max-w-2xl border-t border-ivory-50/12 pt-8 font-serif text-[clamp(1.15rem,1.6vw,1.35rem)] font-light leading-snug text-ivory-200">
-            {/* Lead uses 400 (loaded Newsreader weight) vs light 300 — same color/size as prior closing. */}
-            <span className="block font-normal">{problems.closingLead}</span>
-            <span className="mt-2 block">{problems.closingRest}</span>
+          <p className="mt-10 max-w-2xl border-t border-ivory-50/12 pt-8 font-serif text-[clamp(1.15rem,1.6vw,1.35rem)] leading-snug text-ivory-50">
+            {/* Full ivory-50 presence; lead 700 vs regular 400 — same color, clear weight contrast. */}
+            <span className="block font-bold">{problems.closingLead}</span>
+            <span className="mt-2 block font-normal">{problems.closingRest}</span>
           </p>
         </div>
 
