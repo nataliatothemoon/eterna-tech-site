@@ -585,7 +585,7 @@ export const founder = {
     width: 2592,
     height: 1944,
   },
-  depthCta: { href: "/founder", label: "More on the founder page" },
+  depthCta: { href: "/founder", label: "Read more" },
   /**
    * Homepage story — shorter than the archive paragraphs, still the real arc:
    * eczema → TCM; lost salve; decades-long vision.
