@@ -55,27 +55,25 @@ export const hero = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Why this matters                                                    */
+/* Mission (homepage)                                                  */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Homepage Mission band: one idea in a few words.
+ * Voice grounded in Natalia’s “future generations won’t have to re-discover…”
+ * line (internal/natalia-why-best-placed.md). Full story stays on Founder.
+ */
 export const why = {
   index: "02",
   eyebrow: "Mission",
-  title: "Humanity has spent millennia learning about medicine. Much of it is scattered, unrecorded, or at risk.",
-  intro:
-    "Medicinal knowledge was never held in one place. It lives in practice, in language, in family lines and in archives, and it is rarely connected to the research that could test it.",
+  /** Single display line. No intro on the homepage. */
+  title: "So future generations do not rediscover what humanity already learned.",
   /**
-   * Personal root of the mission — kept for the founder section / depth pages.
-   * Not shown on the homepage Mission band (founder carries that story).
+   * Personal root — kept for founder / depth pages, not the Mission band.
    */
   story:
     "Nineteen years of eczema resolved through TCM care. A great-great-grandmother’s arthritis salve lost because nobody wrote it down. That is why this work exists.",
-  quoteAttribution: "One of our founding principles",
-  /** Short heading above the homepage problem list. */
-  problemsEyebrow: "The problem",
-  problemsHeading: "Three problems we are solving.",
-  /** Homepage shows at most three fractures; the rest stay available for depth. */
-  homeFractureIds: ["oral", "archives", "language"] as const,
+  /** Longer archival fractures; used if a depth page needs them later. */
   fractures: [
     {
       id: "oral",
@@ -103,9 +101,38 @@ export const why = {
       body: "What is not preserved must be learned again, slowly and expensively, or not at all.",
     },
   ],
-  quote:
-    "ETERNA exists to make sure the next generations don’t have to rediscover everything humanity has already learned.",
   pivot: ["AI is the enabler.", "Knowledge is the foundation."],
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Problems (homepage)                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Separate band under Mission. Three hopes from Natalia’s writing,
+ * each with one concrete grounding line (not the Founder essay).
+ */
+export const problems = {
+  index: "03",
+  eyebrow: "Problems",
+  title: "Three stakes in the real world.",
+  items: [
+    {
+      id: "wisdom",
+      title: "Generational wisdom disappears",
+      body: "A medicine woman in the Beskid mountains held local healing knowledge. When she died, most of it was never written down.",
+    },
+    {
+      id: "chance",
+      title: "Care still depends on chance",
+      body: "Life-saving treatment should not rely on chance encounters.",
+    },
+    {
+      id: "perspectives",
+      title: "Patients see too few perspectives",
+      body: "Access to more than one medicinal tradition widens what someone can find when a single system has run out of options.",
+    },
+  ],
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -113,7 +140,7 @@ export const why = {
 /* ------------------------------------------------------------------ */
 
 export const atlas = {
-  index: "03",
+  index: "04",
   eyebrow: "The Living Knowledge Atlas",
   comingSoon: "Coming soon",
   title: "One long-term infrastructure for connecting what humanity has learned about healing.",
@@ -501,7 +528,7 @@ export const vision = {
  * paragraphs for now; Natalia will expand that page later.
  */
 export const founder = {
-  index: "04",
+  index: "05",
   eyebrow: "Founder story",
   title: "Why this is being built.",
   name: "Natalia Stefanowski",
@@ -549,7 +576,7 @@ export const founder = {
 /* ------------------------------------------------------------------ */
 
 export const newsletter = {
-  index: "05",
+  index: "06",
   eyebrow: "Follow the mission",
   title: "Follow the work as it unfolds.",
   body: "Occasional, considered updates on research, initiatives and milestones. No noise, and no health information requested, ever.",
