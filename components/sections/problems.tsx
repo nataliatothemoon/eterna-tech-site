@@ -32,19 +32,22 @@ export function Problems() {
             <p className="mt-4 text-[0.95rem] leading-relaxed text-ivory-200 sm:text-base">
               {item.grounding}
             </p>
-            <div className="mt-auto border-t border-ivory-50/12 pt-5 sm:pt-6">
-              <p className="text-sm leading-relaxed text-ivory-300">{item.action.line}</p>
-              <a
-                href={item.action.href}
-                className="text-label group mt-4 inline-flex min-h-11 items-center gap-2 text-ivory-50 transition-colors hover:text-sage-300"
-              >
-                {item.action.label}
-                <ArrowRight
-                  aria-hidden
-                  className="size-3.5 transition-transform duration-500 group-hover:translate-x-1"
-                  strokeWidth={1.5}
-                />
-              </a>
+            {/* pt-* above the hairline (not margin) so the rule never hugs the grounding line. */}
+            <div className="mt-auto pt-8 sm:pt-10">
+              <div className="border-t border-ivory-50/12 pt-6 sm:pt-7">
+                <p className="text-sm leading-relaxed text-ivory-300">{item.action.line}</p>
+                <a
+                  href={item.action.href}
+                  className="text-label group mt-4 inline-flex min-h-11 items-center gap-2 text-ivory-50 transition-colors hover:text-sage-300"
+                >
+                  {item.action.label}
+                  <ArrowRight
+                    aria-hidden
+                    className="size-3.5 transition-transform duration-500 group-hover:translate-x-1"
+                    strokeWidth={1.5}
+                  />
+                </a>
+              </div>
             </div>
           </li>
         ))}

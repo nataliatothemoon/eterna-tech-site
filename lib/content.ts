@@ -122,7 +122,7 @@ export const problems = {
       id: "wisdom",
       title: "Generational wisdom disappears",
       grounding:
-        "Her great-great-grandmother was a medicine woman in the Beskid Niski mountains. The knowledge was oral. It died with her.",
+        "Our founder's great-great-grandmother was a medicine woman in the Beskid Niski mountains. Her knowledge was oral. It died with her.",
       action: {
         label: "Dala Dari",
         href: "/dala-dari",
@@ -133,18 +133,18 @@ export const problems = {
       id: "chance",
       title: "Care still depends on chance",
       grounding:
-        "The care that ended her lifelong eczema reached her through a chance conversation in a ramen shop.",
+        "The care that ended our founder's lifelong eczema reached her through a chance conversation in a ramen shop.",
       action: {
         label: "Lingua Map",
         href: "/lingua-map",
-        line: "A traditional diagnostic lens you can open without waiting for a tip.",
+        line: "An educational tongue-analysis tool anyone can open. Not a diagnosis or a replacement for care.",
       },
     },
     {
       id: "perspectives",
       title: "Patients see too few perspectives",
       grounding:
-        "Her doctors said lifelong steroids were the only option left. Another tradition treated the eczema as a symptom of root causes.",
+        "Doctors told our founder lifelong steroids were the only option left. Another tradition treated her eczema as a symptom of root causes.",
       action: {
         label: "Atlas",
         href: "/atlas",
