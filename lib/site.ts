@@ -61,6 +61,7 @@ export function getNav(): NavItem[] {
   return [
     { href: "/#tools", label: "Tools" },
     { href: "/#mission", label: "Mission" },
+    { href: "/#problems", label: "Problems" },
     { href: "/#atlas", label: "Atlas" },
     { href: "/#founder", label: "Founder" },
     { href: "/method", label: "Method" },

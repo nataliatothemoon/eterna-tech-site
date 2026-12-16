@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
 import { Builds } from "@/components/sections/builds";
 import { Why } from "@/components/sections/why";
+import { Problems } from "@/components/sections/problems";
 import { Atlas } from "@/components/sections/atlas";
 import { Founder } from "@/components/sections/founder";
 import { Newsletter } from "@/components/sections/newsletter";
@@ -32,8 +33,8 @@ const jsonLd = {
 };
 
 /**
- * IA v2 home: manifesto hero → Tools → Mission → Atlas teaser → Founder
- * story band → Follow. Depth lives on /tools /atlas /method /founder.
+ * IA v2 home: manifesto hero → Tools → Mission → Problems → Atlas teaser →
+ * Founder story band → Follow. Depth lives on /tools /atlas /method /founder.
  */
 export default function HomePage() {
   return (
@@ -43,6 +44,7 @@ export default function HomePage() {
         <Hero />
         <Builds variant="home" />
         <Why />
+        <Problems />
         <Atlas variant="teaser" />
         <Founder />
         <Newsletter />

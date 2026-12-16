@@ -28,20 +28,25 @@ export function Reveal({
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    if (typeof IntersectionObserver === "undefined") {
+    const show = () => {
       node.dataset.visible = "true";
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      show();
       return;
     }
+    // No negative bottom margin: below-fold siblings in a tall section used
+    // to stay opacity:0 forever if never scrolled into the shrunk root.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            (entry.target as HTMLElement).dataset.visible = "true";
+            show();
             observer.unobserve(entry.target);
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      { rootMargin: "0px", threshold: 0 },
     );
     observer.observe(node);
     return () => observer.disconnect();

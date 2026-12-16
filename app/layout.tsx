@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader, Unbounded } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -23,10 +23,20 @@ const serif = Newsreader({
   subsets: ["latin"],
   /** Normal only on the critical path; italic ships as a non-preloaded file. */
   style: ["normal", "italic"],
-  weight: ["300", "400"],
+  /** 700 for Problems closing lead (clear bold vs regular continuation). */
+  weight: ["300", "400", "700"],
   display: "swap",
   preload: true,
   adjustFontFallback: true,
+});
+
+/** Mission wordmark — below-fold; do not preload (LCP). Unbounded Bold, OFL. */
+const wordmark = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+  weight: ["700"],
+  display: "swap",
+  preload: false,
 });
 
 const title = "ETERNA — A long-term institution for the world’s medicinal knowledge";
@@ -81,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable} ${serif.variable}`}
+      className={`${sans.variable} ${mono.variable} ${serif.variable} ${wordmark.variable}`}
     >
       <body>{children}</body>
     </html>

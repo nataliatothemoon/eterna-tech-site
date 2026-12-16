@@ -55,27 +55,39 @@ export const hero = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Why this matters                                                    */
+/* Mission (homepage)                                                  */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Homepage Mission band: one idea in a few words.
+ * Voice grounded in Natalia’s “future generations won’t have to re-discover…”
+ * line (internal/natalia-why-best-placed.md). Full story stays on Founder.
+ */
 export const why = {
   index: "02",
   eyebrow: "Mission",
-  title: "Humanity has spent millennia learning about medicine. Much of it is scattered, unrecorded, or at risk.",
-  intro:
-    "Medicinal knowledge was never held in one place. It lives in practice, in language, in family lines and in archives, and it is rarely connected to the research that could test it.",
   /**
-   * Personal root of the mission — kept for the founder section / depth pages.
-   * Not shown on the homepage Mission band (founder carries that story).
+   * Natalia’s chosen Mission line. Visual brand is lowercase Unbounded “eterna”
+   * inline in the Newsreader sentence. Desktop breaks match her layout.
+   */
+  titleBrand: "eterna",
+  /** Serif lines after the brand; line 1 continues on the same row as eterna. */
+  titleLines: [
+    "exists so that future generations don’t have to",
+    "rediscover everything that humanity",
+    "has already learned.",
+  ] as const,
+  accessibleTitle:
+    "ETERNA exists so that future generations don’t have to rediscover everything that humanity has already learned.",
+  /** @deprecated Prefer titleBrand + titleLines. */
+  title:
+    "ETERNA exists so that future generations don’t have to rediscover everything that humanity has already learned.",
+  /**
+   * Personal root — kept for founder / depth pages, not the Mission band.
    */
   story:
     "Nineteen years of eczema resolved through TCM care. A great-great-grandmother’s arthritis salve lost because nobody wrote it down. That is why this work exists.",
-  quoteAttribution: "One of our founding principles",
-  /** Short heading above the homepage problem list. */
-  problemsEyebrow: "The problem",
-  problemsHeading: "Three problems we are solving.",
-  /** Homepage shows at most three fractures; the rest stay available for depth. */
-  homeFractureIds: ["oral", "archives", "language"] as const,
+  /** Longer archival fractures; used if a depth page needs them later. */
   fractures: [
     {
       id: "oral",
@@ -103,9 +115,70 @@ export const why = {
       body: "What is not preserved must be learned again, slowly and expensively, or not at all.",
     },
   ],
-  quote:
-    "ETERNA exists to make sure the next generations don’t have to rediscover everything humanity has already learned.",
   pivot: ["AI is the enabler.", "Knowledge is the foundation."],
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Problems (homepage)                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Homepage Problems — institutional stakes, no founder story, no tool links.
+ * Visual: dark archive diptych from two PD Köhler plates (see report for licence).
+ * Figures: WHO-sourced only; quotes and URLs in the redesign report.
+ */
+export const problems = {
+  index: "03",
+  eyebrow: "Problems",
+  title: "What's at stake.",
+  plate: {
+    src: "/media/problems/materia-medica-diptych.jpg",
+    alt: "Archive diptych of Artemisia vulgaris and Salvia officinalis from Köhler’s Medizinal-Pflanzen, 1887, public domain",
+    width: 1178,
+    height: 764,
+    caption: "Artemisia vulgaris · Salvia officinalis · Köhler’s Medizinal-Pflanzen, 1887",
+  },
+  items: [
+    {
+      id: "wisdom",
+      title: "Medicinal knowledge dies with its keepers",
+      body: "Much of the world’s healing knowledge still lives in oral tradition and apprenticeship. When a lineage ends without a durable record, that knowledge leaves with it.",
+    },
+    {
+      id: "chance",
+      title: "Finding the right care is left to luck",
+      body: "When one system of care offers no further options, another perspective may hold a different reading of the same condition. Today, you only reach those other paths if you are lucky. We want them to be easier to find and easier to evaluate.",
+    },
+    {
+      id: "perspectives",
+      title: "Medical traditions are studied in isolation",
+      body: "The same plants, conditions and observations are documented in separate languages, terms and records. Almost nothing links those accounts, so findings in one tradition are rarely checked against or compared with another.",
+    },
+  ],
+  /**
+   * Atlas-style anchors. Exact WHO wording and URLs are listed in the report;
+   * plain-language labels only — no jargon.
+   */
+  figures: [
+    {
+      id: "countries",
+      value: "170",
+      label: "countries report using traditional medicine",
+    },
+    {
+      id: "funding",
+      value: "Under 1%",
+      label: "of global health research funding goes to it",
+    },
+  ],
+  source: {
+    label: "Source: WHO",
+    href: "https://www.who.int/news-room/questions-and-answers/item/traditional-medicine",
+  },
+  /** Bold lead + regular continuation (see Problems section). */
+  closingLead: "These fractures are why a long-term knowledge institution matters:",
+  closingRest:
+    "so medicinal knowledge can be found, compared, and kept without collapsing one tradition into another.",
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -113,7 +186,7 @@ export const why = {
 /* ------------------------------------------------------------------ */
 
 export const atlas = {
-  index: "03",
+  index: "04",
   eyebrow: "The Living Knowledge Atlas",
   comingSoon: "Coming soon",
   title: "One long-term infrastructure for connecting what humanity has learned about healing.",
@@ -501,7 +574,7 @@ export const vision = {
  * paragraphs for now; Natalia will expand that page later.
  */
 export const founder = {
-  index: "04",
+  index: "05",
   eyebrow: "Founder story",
   title: "Why this is being built.",
   name: "Natalia Stefanowski",
@@ -549,7 +622,7 @@ export const founder = {
 /* ------------------------------------------------------------------ */
 
 export const newsletter = {
-  index: "05",
+  index: "06",
   eyebrow: "Follow the mission",
   title: "Follow the work as it unfolds.",
   body: "Occasional, considered updates on research, initiatives and milestones. No noise, and no health information requested, ever.",
