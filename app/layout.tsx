@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader, Syne, Unbounded } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader, Unbounded } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -29,17 +29,8 @@ const serif = Newsreader({
   adjustFontFallback: true,
 });
 
-/** Mission wordmark — below-fold; do not preload (LCP). Syne ExtraBold, OFL. */
-const wordmark = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["800"],
-  display: "swap",
-  preload: false,
-});
-
-/** Runner-up Mission wordmark for A/B shots — Unbounded Bold, OFL. */
-const wordmarkAlt = Unbounded({
+/** Mission wordmark — below-fold; do not preload (LCP). Unbounded Bold, OFL. */
+const wordmark = Unbounded({
   variable: "--font-unbounded",
   subsets: ["latin"],
   weight: ["700"],
@@ -99,7 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable} ${serif.variable} ${wordmark.variable} ${wordmarkAlt.variable}`}
+      className={`${sans.variable} ${mono.variable} ${serif.variable} ${wordmark.variable}`}
     >
       <body>{children}</body>
     </html>

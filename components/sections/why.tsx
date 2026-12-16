@@ -15,7 +15,7 @@ export function Why() {
     <Section id="mission" labelledBy="mission-title" className="py-28 sm:py-36 lg:py-44">
       <Fragments className="pointer-events-none absolute -right-24 top-10 w-[40rem] max-w-none opacity-70 [mask-image:radial-gradient(closest-side,black,transparent)] sm:-right-10 lg:right-0 lg:w-[48rem]" />
 
-      <div className="relative max-w-5xl">
+      <div className="relative max-w-[78rem]">
         <Reveal>
           <div className="flex items-center gap-4">
             <Label className="text-sage-400">{why.index}</Label>
@@ -28,7 +28,7 @@ export function Why() {
           <MissionTitle
             id="mission-title"
             brand={why.titleBrand}
-            rest={why.titleRest}
+            lines={why.titleLines}
             accessibleTitle={why.accessibleTitle}
           />
         </Reveal>

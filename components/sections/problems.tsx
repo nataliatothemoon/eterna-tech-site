@@ -1,18 +1,14 @@
 import Image from "next/image";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { Label } from "@/components/ui/label";
-import { ProblemsAtlas } from "@/components/visuals/problems-atlas";
 import { problems } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
 /**
- * Homepage Problems — image-led archive band.
- * Annotations around a botanical plate (scientific-atlas inspo).
- * No scroll-reveal on the stakes; no founder story; no tool links.
+ * Homepage Problems — dark archive plate + equal stacked stakes.
+ * No founder story; no tool links; no scroll-reveal on the stakes.
  */
 export function Problems() {
-  const [a, b, c] = problems.items;
-
   return (
     <Section id="problems" labelledBy="problems-title" className="bg-ink-900 py-24 sm:py-28 lg:py-32">
       <SectionHeader
@@ -23,43 +19,26 @@ export function Problems() {
         className="max-w-3xl"
       />
 
-      {/* Mobile: plate then stacked annotations */}
-      <div className="mt-12 lg:hidden">
-        <Plate />
-        <ol className="mt-10">
-          {problems.items.map((item, i) => (
-            <li key={item.id}>
-              <Annotation item={item} index={i} />
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      {/* Desktop: annotations flank the plate; third sits under it */}
-      <div className="mt-16 hidden lg:block">
-        <div className="grid grid-cols-12 items-center gap-x-8 xl:gap-x-12">
-          <div className="col-span-3">
-            <Annotation item={a} index={0} align="right" />
-          </div>
-          <div className="relative col-span-6">
-            <Plate />
-            <svg
-              aria-hidden
-              className="pointer-events-none absolute inset-0 size-full"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-            >
-              <path d="M2 30 H18" stroke="#9db3a1" strokeOpacity="0.4" strokeWidth="0.3" />
-              <path d="M98 30 H82" stroke="#9db3a1" strokeOpacity="0.4" strokeWidth="0.3" />
-              <path d="M50 92 V78" stroke="#9db3a1" strokeOpacity="0.4" strokeWidth="0.3" />
-            </svg>
-          </div>
-          <div className="col-span-3">
-            <Annotation item={b} index={1} align="left" />
-          </div>
+      <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:items-start lg:gap-14 xl:gap-16">
+        <div className="lg:col-span-5">
+          <Plate />
+          <Figures className="mt-8 hidden lg:grid" />
         </div>
-        <div className="mx-auto mt-12 max-w-xl border-t border-ivory-50/12 pt-10 text-center">
-          <Annotation item={c} index={2} align="center" />
+
+        <div className="lg:col-span-7">
+          <ol className="space-y-0">
+            {problems.items.map((item, i) => (
+              <li key={item.id}>
+                <Annotation item={item} index={i} />
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-10 max-w-2xl border-t border-ivory-50/12 pt-8 font-serif text-[clamp(1.1rem,1.5vw,1.3rem)] font-light leading-snug text-ivory-200">
+            {problems.closing}
+          </p>
+
+          <Figures className="mt-10 grid lg:hidden" />
         </div>
       </div>
     </Section>
@@ -68,74 +47,63 @@ export function Problems() {
 
 function Plate() {
   return (
-    <figure className="relative mx-auto w-full max-w-md lg:max-w-none">
-      <div className="relative aspect-[4/5] overflow-hidden border border-ivory-50/12 bg-ink-950">
-        <ProblemsAtlas className="pointer-events-none absolute inset-0 size-full opacity-75" />
-        <Image
-          src={problems.plate.src}
-          alt={problems.plate.alt}
-          width={problems.plate.width}
-          height={problems.plate.height}
-          sizes="(max-width: 1024px) 90vw, 40vw"
-          className="relative z-[1] size-full object-contain object-center p-6 saturate-[0.9] sm:p-8"
-          priority={false}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_50%_40%,transparent_30%,rgba(6,8,7,0.7)_100%)]"
-        />
+    <figure className="relative mx-auto w-full max-w-lg lg:mx-0 lg:max-w-none">
+      {/* Tools archive-plate frame: warm ink ground, no white slab */}
+      <div className="relative border border-[#5a4a38]/50 bg-[#2a2218] p-1.5 shadow-[0_14px_40px_-24px_rgba(0,0,0,0.9)] sm:p-[5px]">
+        <div className="relative aspect-[1192/872] overflow-hidden bg-[#1a1510]">
+          <Image
+            src={problems.plate.src}
+            alt={problems.plate.alt}
+            width={problems.plate.width}
+            height={problems.plate.height}
+            sizes="(max-width: 1024px) 92vw, 40vw"
+            className="size-full object-cover object-center"
+            priority={false}
+          />
+        </div>
       </div>
-      <figcaption className="text-label mt-4 text-center text-ivory-400">
-        {problems.plate.caption}
-      </figcaption>
+      <figcaption className="text-label mt-4 text-ivory-400">{problems.plate.caption}</figcaption>
     </figure>
+  );
+}
+
+function Figures({ className }: { className?: string }) {
+  return (
+    <dl
+      className={cn(
+        "grid grid-cols-2 gap-6 border-t border-ivory-50/12 pt-8",
+        className,
+      )}
+    >
+      {problems.figures.map((fig) => (
+        <div key={fig.id}>
+          <dt className="font-serif text-[clamp(2.4rem,4vw,3.25rem)] font-light leading-none tracking-[-0.03em] text-ivory-50">
+            {fig.value}
+          </dt>
+          <dd className="mt-3 text-sm leading-snug text-ivory-300">{fig.label}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
 function Annotation({
   item,
   index,
-  align = "left",
 }: {
   item: (typeof problems.items)[number];
   index: number;
-  align?: "left" | "right" | "center";
 }) {
   return (
-    <article
-      className={cn(
-        "border-t border-ivory-50/12 py-7 first:border-t-0 first:pt-0 sm:py-8 lg:border-t-0 lg:py-0",
-        align === "right" && "lg:text-right",
-        align === "center" && "lg:text-center",
-      )}
-    >
-      <div
-        className={cn(
-          "flex items-baseline gap-3",
-          align === "right" && "lg:flex-row-reverse",
-          align === "center" && "lg:justify-center",
-        )}
-      >
+    <article className="border-t border-ivory-50/12 py-8 first:border-t-0 first:pt-0 sm:py-9">
+      <div className="flex items-baseline gap-3">
         <Label className="text-sage-400">{String(index + 1).padStart(2, "0")}</Label>
-        <span aria-hidden className="h-px flex-1 bg-ivory-50/12 lg:hidden" />
+        <span aria-hidden className="h-px flex-1 bg-ivory-50/12" />
       </div>
-      <h3
-        className={cn(
-          "mt-3 font-serif text-[clamp(1.25rem,1.7vw,1.55rem)] font-normal leading-snug tracking-[-0.01em] text-ivory-50 text-balance",
-          align === "right" && "lg:ml-auto",
-          align === "center" && "lg:mx-auto",
-        )}
-      >
+      <h3 className="mt-4 max-w-xl font-serif text-[clamp(1.45rem,2.1vw,1.85rem)] font-normal leading-snug tracking-[-0.01em] text-ivory-50 text-balance">
         {item.title}
       </h3>
-      <p
-        className={cn(
-          "mt-3 text-[0.92rem] leading-relaxed text-ivory-200 sm:text-[0.95rem]",
-          align === "right" && "lg:ml-auto lg:max-w-[16.5rem]",
-          align === "left" && "lg:max-w-[16.5rem]",
-          align === "center" && "lg:mx-auto lg:max-w-lg",
-        )}
-      >
+      <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed text-ivory-200 sm:text-[1.1rem]">
         {item.body}
       </p>
     </article>

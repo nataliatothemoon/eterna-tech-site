@@ -67,15 +67,19 @@ export const why = {
   index: "02",
   eyebrow: "Mission",
   /**
-   * Natalia’s chosen Mission line. Visual brand is lowercase graphic “eterna”;
-   * accessibleTitle keeps the wording for screen readers as one heading.
+   * Natalia’s chosen Mission line. Visual brand is lowercase Unbounded “eterna”
+   * inline in the Newsreader sentence. Desktop breaks match her layout.
    */
   titleBrand: "eterna",
-  titleRest:
-    "exists so that future generations don’t have to rediscover everything that humanity has already learned.",
+  /** Serif lines after the brand; line 1 continues on the same row as eterna. */
+  titleLines: [
+    "exists so that future generations don’t have to",
+    "rediscover everything that humanity",
+    "has already learned.",
+  ] as const,
   accessibleTitle:
     "ETERNA exists so that future generations don’t have to rediscover everything that humanity has already learned.",
-  /** @deprecated Prefer titleBrand + titleRest; kept for any leftover refs. */
+  /** @deprecated Prefer titleBrand + titleLines. */
   title:
     "ETERNA exists so that future generations don’t have to rediscover everything that humanity has already learned.",
   /**
@@ -120,36 +124,57 @@ export const why = {
 
 /**
  * Homepage Problems — institutional stakes, no founder story, no tool links.
- * Visual: public-domain Köhler plate + SVG survey field (see report for licence).
+ * Visual: dark archive diptych from two PD Köhler plates (see report for licence).
+ * Figures: WHO-sourced only; quotes and URLs in the redesign report.
  */
 export const problems = {
   index: "03",
   eyebrow: "Problems",
   title: "What's at stake.",
   plate: {
-    src: "/media/problems/koehlers-taraxacum.jpg",
-    alt: "Public-domain botanical plate of Taraxacum officinale from Köhler’s Medizinal-Pflanzen, 1887",
-    width: 720,
-    height: 990,
-    caption: "Taraxacum officinale · Köhler’s Medizinal-Pflanzen, 1887",
+    src: "/media/problems/materia-medica-diptych.jpg",
+    alt: "Dark archive diptych of Artemisia vulgaris and Salvia officinalis from Köhler’s Medizinal-Pflanzen, 1887, public domain",
+    width: 1192,
+    height: 872,
+    caption: "Artemisia vulgaris · Salvia officinalis · Köhler’s Medizinal-Pflanzen, 1887",
   },
   items: [
     {
       id: "wisdom",
       title: "Medicinal knowledge dies with its keepers",
-      body: "Much of the world’s healing knowledge still lives in oral tradition and apprenticeship. When a lineage ends without a durable record, that knowledge leaves with it. Keeping it findable is the first condition of the mission.",
+      body: "Much of the world’s healing knowledge still lives in oral tradition and apprenticeship. When a lineage ends without a durable record, that knowledge leaves with it.",
     },
     {
       id: "chance",
-      title: "Other paths of care are found by accident",
-      body: "When one system of care offers no further options, another tradition may hold a different reading of the same condition. Today that second path often arrives by chance. Making those perspectives discoverable is part of the mission.",
+      title: "Finding the right care is left to luck",
+      body: "When one system of care offers no further options, another tradition may hold a different reading of the same condition. Today that second path often arrives by chance.",
     },
     {
       id: "perspectives",
-      title: "A single medical framework is treated as complete",
-      body: "Most people encounter one dominant system of diagnosis and treatment. Other systems use their own terms and forms of evidence. Keeping those perspectives visible and distinct, without collapsing them, is how the mission stays honest.",
+      title: "Medical traditions are studied in isolation",
+      body: "Most people encounter one dominant system of diagnosis and treatment. Other systems keep their own terms and forms of evidence, and those perspectives rarely meet.",
     },
   ],
+  /**
+   * Atlas-style anchors. Exact WHO wording and URLs are listed in the report;
+   * do not invent or paraphrase into stronger claims.
+   */
+  figures: [
+    {
+      id: "countries",
+      value: "170",
+      label: "countries report TCIM use",
+      note: "WHO, 2019 report cited on WHO Traditional medicine Q&A",
+    },
+    {
+      id: "funding",
+      value: "<1%",
+      label: "of global health research funding",
+      note: "WHO Traditional medicine Q&A",
+    },
+  ],
+  closing:
+    "These fractures are why a long-term knowledge institution matters: so medicinal knowledge can be found, compared, and kept without collapsing one tradition into another.",
 } as const;
 
 /* ------------------------------------------------------------------ */
