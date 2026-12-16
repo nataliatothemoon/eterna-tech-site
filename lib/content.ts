@@ -66,8 +66,9 @@ export const hero = {
 export const why = {
   index: "02",
   eyebrow: "Mission",
-  /** Single display line. No intro on the homepage. */
-  title: "So future generations do not rediscover what humanity already learned.",
+  /** Natalia’s chosen Mission line (sentence case, site brand casing). */
+  title:
+    "ETERNA exists so that future generations don’t have to rediscover everything that humanity has already learned.",
   /**
    * Personal root — kept for founder / depth pages, not the Mission band.
    */

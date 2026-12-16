@@ -14,7 +14,7 @@ export function Why() {
     <Section id="mission" labelledBy="mission-title" className="py-28 sm:py-36 lg:py-44">
       <Fragments className="pointer-events-none absolute -right-24 top-10 w-[40rem] max-w-none opacity-70 [mask-image:radial-gradient(closest-side,black,transparent)] sm:-right-10 lg:right-0 lg:w-[48rem]" />
 
-      <div className="relative max-w-4xl">
+      <div className="relative max-w-5xl">
         <Reveal>
           <div className="flex items-center gap-4">
             <Label className="text-sage-400">{why.index}</Label>
@@ -26,7 +26,7 @@ export function Why() {
         <Reveal delay={80}>
           <h2
             id="mission-title"
-            className="text-display mt-10 text-[clamp(2.35rem,5.4vw,4.75rem)] leading-[1.05] tracking-[-0.02em] text-ivory-50 text-balance"
+            className="text-display mt-10 text-[clamp(1.85rem,4.1vw,3.55rem)] leading-[1.12] tracking-[-0.018em] text-ivory-50 text-balance"
           >
             {why.title}
           </h2>
