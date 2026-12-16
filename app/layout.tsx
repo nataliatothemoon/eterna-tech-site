@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader, Syne, Unbounded } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -27,6 +27,24 @@ const serif = Newsreader({
   display: "swap",
   preload: true,
   adjustFontFallback: true,
+});
+
+/** Mission wordmark — below-fold; do not preload (LCP). Syne ExtraBold, OFL. */
+const wordmark = Syne({
+  variable: "--font-syne",
+  subsets: ["latin"],
+  weight: ["800"],
+  display: "swap",
+  preload: false,
+});
+
+/** Runner-up Mission wordmark for A/B shots — Unbounded Bold, OFL. */
+const wordmarkAlt = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+  weight: ["700"],
+  display: "swap",
+  preload: false,
 });
 
 const title = "ETERNA — A long-term institution for the world’s medicinal knowledge";
@@ -81,7 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable} ${serif.variable}`}
+      className={`${sans.variable} ${mono.variable} ${serif.variable} ${wordmark.variable} ${wordmarkAlt.variable}`}
     >
       <body>{children}</body>
     </html>

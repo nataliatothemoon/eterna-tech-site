@@ -2,6 +2,7 @@ import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 import { Label } from "@/components/ui/label";
 import { ButtonLink } from "@/components/ui/button-link";
+import { MissionTitle } from "@/components/ui/mission-title";
 import { Fragments } from "@/components/visuals/fragments";
 import { methodTeaser, why } from "@/lib/content";
 
@@ -24,12 +25,12 @@ export function Why() {
         </Reveal>
 
         <Reveal delay={80}>
-          <h2
+          <MissionTitle
             id="mission-title"
-            className="text-display mt-10 text-[clamp(1.85rem,4.1vw,3.55rem)] leading-[1.12] tracking-[-0.018em] text-ivory-50 text-balance"
-          >
-            {why.title}
-          </h2>
+            brand={why.titleBrand}
+            rest={why.titleRest}
+            accessibleTitle={why.accessibleTitle}
+          />
         </Reveal>
 
         <Reveal delay={160} className="mt-14 flex flex-col gap-8 border-t hairline pt-10 sm:mt-16 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:pt-12">

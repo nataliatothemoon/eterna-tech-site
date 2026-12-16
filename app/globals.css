@@ -32,6 +32,8 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-wordmark: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark-alt: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
 
   --ease-institution: cubic-bezier(0.22, 0.61, 0.36, 1);
 
@@ -155,6 +157,14 @@ body::before {
   font-variation-settings: "opsz" 72;
 }
 
+@utility font-wordmark {
+  font-family: var(--font-wordmark);
+}
+
+@utility font-wordmark-alt {
+  font-family: var(--font-wordmark-alt);
+}
+
 @utility text-label {
   font-family: var(--font-mono);
   /* 12px minimum for readable mono labels (was 11px). */
@@ -218,5 +228,129 @@ body::before {
   .intro,
   [class*="animate-"] {
     animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Mission heading — chunky lowercase wordmark + light serif sentence.
+ * Spread / soft state only when scripting is on and motion is allowed;
+ * without JS (and with reduced motion) letters stay settled and opaque.
+ * ------------------------------------------------------------------ */
+.mission-heading {
+  max-width: 20rem;
+}
+
+@media (min-width: 640px) {
+  .mission-heading {
+    max-width: 38rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mission-heading {
+    max-width: 44rem;
+  }
+}
+
+.mission-heading-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+@media (min-width: 640px) {
+  .mission-heading-visual {
+    gap: 0.85rem;
+  }
+}
+
+.mission-wordmark {
+  display: inline-block;
+  font-weight: 800;
+  font-size: clamp(2.55rem, 7.2vw, 5.1rem);
+  letter-spacing: 0.06em;
+  line-height: 0.92;
+  color: color-mix(in oklab, var(--color-ivory-50) 88%, transparent);
+  cursor: default;
+  transition:
+    letter-spacing 0.55s var(--ease-institution),
+    color 0.55s var(--ease-institution);
+}
+
+html[data-wordmark-font="alt"] .mission-wordmark {
+  font-family: var(--font-wordmark-alt);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mission-letter {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.mission-rest {
+  display: block;
+  max-width: 18rem;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+  line-height: 1.28;
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+  font-variation-settings: "opsz" 72;
+  color: var(--color-ivory-50);
+}
+
+@media (min-width: 640px) {
+  .mission-rest {
+    max-width: 34rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mission-rest {
+    max-width: 38rem;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-wordmark]:not([data-settled="true"]) .mission-letter {
+    opacity: 0.62;
+    transform: translate3d(calc(var(--spread) * 0.09em), 0, 0);
+  }
+
+  [data-wordmark][data-settled="true"] .mission-letter {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 1s var(--ease-institution),
+      opacity 1s var(--ease-institution);
+  }
+
+  [data-wordmark][data-settled="true"]:hover .mission-letter,
+  [data-wordmark][data-settled="true"]:focus-visible .mission-letter {
+    transform: translate3d(calc(var(--spread) * -0.07em), 0, 0);
+    transition:
+      transform 0.55s var(--ease-institution),
+      opacity 0.55s var(--ease-institution);
+  }
+
+  [data-wordmark][data-settled="true"]:hover,
+  [data-wordmark][data-settled="true"]:focus-visible {
+    color: var(--color-ivory-50);
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-letter {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .mission-wordmark {
+    color: var(--color-ivory-50);
   }
 }

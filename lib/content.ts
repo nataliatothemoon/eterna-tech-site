@@ -66,7 +66,16 @@ export const hero = {
 export const why = {
   index: "02",
   eyebrow: "Mission",
-  /** Natalia’s chosen Mission line (sentence case, site brand casing). */
+  /**
+   * Natalia’s chosen Mission line. Visual brand is lowercase graphic “eterna”;
+   * accessibleTitle keeps the wording for screen readers as one heading.
+   */
+  titleBrand: "eterna",
+  titleRest:
+    "exists so that future generations don’t have to rediscover everything that humanity has already learned.",
+  accessibleTitle:
+    "ETERNA exists so that future generations don’t have to rediscover everything that humanity has already learned.",
+  /** @deprecated Prefer titleBrand + titleRest; kept for any leftover refs. */
   title:
     "ETERNA exists so that future generations don’t have to rediscover everything that humanity has already learned.",
   /**
@@ -110,47 +119,35 @@ export const why = {
 /* ------------------------------------------------------------------ */
 
 /**
- * Separate band under Mission. Each item: one personal grounding line from
- * Natalia’s writing, then an honest pointer to what exists on the site today.
- * Full story stays in the Founder band.
+ * Homepage Problems — institutional stakes, no founder story, no tool links.
+ * Visual: public-domain Köhler plate + SVG survey field (see report for licence).
  */
 export const problems = {
   index: "03",
   eyebrow: "Problems",
   title: "What's at stake.",
+  plate: {
+    src: "/media/problems/koehlers-taraxacum.jpg",
+    alt: "Public-domain botanical plate of Taraxacum officinale from Köhler’s Medizinal-Pflanzen, 1887",
+    width: 720,
+    height: 990,
+    caption: "Taraxacum officinale · Köhler’s Medizinal-Pflanzen, 1887",
+  },
   items: [
     {
       id: "wisdom",
-      title: "Generational wisdom disappears",
-      grounding:
-        "Our founder's great-great-grandmother was a medicine woman in the Beskid Niski mountains. Her knowledge was oral. It died with her.",
-      action: {
-        label: "Dala Dari",
-        href: "/dala-dari",
-        line: "A living catalog that writes plant knowledge down so it is not only oral.",
-      },
+      title: "Medicinal knowledge dies with its keepers",
+      body: "Much of the world’s healing knowledge still lives in oral tradition and apprenticeship. When a lineage ends without a durable record, that knowledge leaves with it. Keeping it findable is the first condition of the mission.",
     },
     {
       id: "chance",
-      title: "Care still depends on chance",
-      grounding:
-        "The care that ended our founder's lifelong eczema reached her through a chance conversation in a ramen shop.",
-      action: {
-        label: "Lingua Map",
-        href: "/lingua-map",
-        line: "An educational tongue-analysis tool anyone can open. Not a diagnosis or a replacement for care.",
-      },
+      title: "Other paths of care are found by accident",
+      body: "When one system of care offers no further options, another tradition may hold a different reading of the same condition. Today that second path often arrives by chance. Making those perspectives discoverable is part of the mission.",
     },
     {
       id: "perspectives",
-      title: "Patients see too few perspectives",
-      grounding:
-        "Doctors told our founder lifelong steroids were the only option left. Another tradition treated her eczema as a symptom of root causes.",
-      action: {
-        label: "Atlas",
-        href: "/atlas",
-        line: "A long-term ambition to connect traditions without collapsing them. Still a concept.",
-      },
+      title: "A single medical framework is treated as complete",
+      body: "Most people encounter one dominant system of diagnosis and treatment. Other systems use their own terms and forms of evidence. Keeping those perspectives visible and distinct, without collapsing them, is how the mission stays honest.",
     },
   ],
 } as const;
