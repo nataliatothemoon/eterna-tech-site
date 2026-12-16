@@ -147,12 +147,12 @@ export const problems = {
     {
       id: "chance",
       title: "Finding the right care is left to luck",
-      body: "When one system of care offers no further options, another tradition may hold a different reading of the same condition. Today that second path often arrives by chance.",
+      body: "When one system of care offers no further options, another perspective may hold a different reading of the same condition. Today, you only reach those other paths if you are lucky. We want them to be easier to find and easier to evaluate.",
     },
     {
       id: "perspectives",
       title: "Medical traditions are studied in isolation",
-      body: "Most people encounter one dominant system of diagnosis and treatment. Other systems keep their own terms and forms of evidence, and those perspectives rarely meet.",
+      body: "The same plants, conditions and observations are documented in separate languages, terms and records. Almost nothing links those accounts, so findings in one tradition are rarely checked against or compared with another.",
     },
   ],
   /**
@@ -175,8 +175,10 @@ export const problems = {
     label: "Source: WHO",
     href: "https://www.who.int/news-room/questions-and-answers/item/traditional-medicine",
   },
-  closing:
-    "Keeping that knowledge findable across traditions is what the mission is for.",
+  /** Bold lead + regular continuation (see Problems section). */
+  closingLead: "These fractures are why a long-term knowledge institution matters:",
+  closingRest:
+    "so medicinal knowledge can be found, compared, and kept without collapsing one tradition into another.",
 } as const;
 
 /* ------------------------------------------------------------------ */

@@ -33,8 +33,9 @@ export function Problems() {
             ))}
           </ol>
 
-          <p className="mt-10 max-w-2xl border-t border-ivory-50/12 pt-8 font-serif text-[clamp(1.15rem,1.6vw,1.35rem)] font-light leading-snug text-ivory-200">
-            {problems.closing}
+          <p className="mt-10 max-w-2xl border-t border-ivory-50/12 pt-8 font-serif text-[clamp(1.15rem,1.6vw,1.35rem)] leading-snug text-ivory-200">
+            <span className="block font-normal text-ivory-50">{problems.closingLead}</span>
+            <span className="mt-2 block font-light">{problems.closingRest}</span>
           </p>
         </div>
 
