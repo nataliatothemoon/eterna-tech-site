@@ -133,9 +133,9 @@ export const problems = {
   title: "What's at stake.",
   plate: {
     src: "/media/problems/materia-medica-diptych.jpg",
-    alt: "Dark archive diptych of Artemisia vulgaris and Salvia officinalis from Köhler’s Medizinal-Pflanzen, 1887, public domain",
-    width: 1192,
-    height: 872,
+    alt: "Archive diptych of Artemisia vulgaris and Salvia officinalis from Köhler’s Medizinal-Pflanzen, 1887, public domain",
+    width: 1178,
+    height: 764,
     caption: "Artemisia vulgaris · Salvia officinalis · Köhler’s Medizinal-Pflanzen, 1887",
   },
   items: [
@@ -157,24 +157,26 @@ export const problems = {
   ],
   /**
    * Atlas-style anchors. Exact WHO wording and URLs are listed in the report;
-   * do not invent or paraphrase into stronger claims.
+   * plain-language labels only — no jargon.
    */
   figures: [
     {
       id: "countries",
       value: "170",
-      label: "countries report TCIM use",
-      note: "WHO, 2019 report cited on WHO Traditional medicine Q&A",
+      label: "countries report using traditional medicine",
     },
     {
       id: "funding",
-      value: "<1%",
-      label: "of global health research funding",
-      note: "WHO Traditional medicine Q&A",
+      value: "Under 1%",
+      label: "of global health research funding goes to it",
     },
   ],
+  source: {
+    label: "Source: WHO",
+    href: "https://www.who.int/news-room/questions-and-answers/item/traditional-medicine",
+  },
   closing:
-    "These fractures are why a long-term knowledge institution matters: so medicinal knowledge can be found, compared, and kept without collapsing one tradition into another.",
+    "Keeping that knowledge findable across traditions is what the mission is for.",
 } as const;
 
 /* ------------------------------------------------------------------ */

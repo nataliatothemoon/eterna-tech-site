@@ -19,13 +19,12 @@ export function Problems() {
         className="max-w-3xl"
       />
 
-      <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:items-start lg:gap-14 xl:gap-16">
-        <div className="lg:col-span-5">
+      <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:items-start lg:gap-x-14 lg:gap-y-10 xl:gap-x-16">
+        <div className="order-1 lg:col-span-5">
           <Plate />
-          <Figures className="mt-8 hidden lg:grid" />
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="order-2 lg:col-span-7 lg:row-span-2">
           <ol className="space-y-0">
             {problems.items.map((item, i) => (
               <li key={item.id}>
@@ -34,11 +33,13 @@ export function Problems() {
             ))}
           </ol>
 
-          <p className="mt-10 max-w-2xl border-t border-ivory-50/12 pt-8 font-serif text-[clamp(1.1rem,1.5vw,1.3rem)] font-light leading-snug text-ivory-200">
+          <p className="mt-10 max-w-2xl border-t border-ivory-50/12 pt-8 font-serif text-[clamp(1.15rem,1.6vw,1.35rem)] font-light leading-snug text-ivory-200">
             {problems.closing}
           </p>
+        </div>
 
-          <Figures className="mt-10 grid lg:hidden" />
+        <div className="order-3 lg:col-span-5">
+          <Figures />
         </div>
       </div>
     </Section>
@@ -50,7 +51,7 @@ function Plate() {
     <figure className="relative mx-auto w-full max-w-lg lg:mx-0 lg:max-w-none">
       {/* Tools archive-plate frame: warm ink ground, no white slab */}
       <div className="relative border border-[#5a4a38]/50 bg-[#2a2218] p-1.5 shadow-[0_14px_40px_-24px_rgba(0,0,0,0.9)] sm:p-[5px]">
-        <div className="relative aspect-[1192/872] overflow-hidden bg-[#1a1510]">
+        <div className="relative aspect-[1178/764] overflow-hidden bg-[#1c1611]">
           <Image
             src={problems.plate.src}
             alt={problems.plate.alt}
@@ -67,23 +68,30 @@ function Plate() {
   );
 }
 
-function Figures({ className }: { className?: string }) {
+function Figures() {
   return (
-    <dl
-      className={cn(
-        "grid grid-cols-2 gap-6 border-t border-ivory-50/12 pt-8",
-        className,
-      )}
-    >
-      {problems.figures.map((fig) => (
-        <div key={fig.id}>
-          <dt className="font-serif text-[clamp(2.4rem,4vw,3.25rem)] font-light leading-none tracking-[-0.03em] text-ivory-50">
-            {fig.value}
-          </dt>
-          <dd className="mt-3 text-sm leading-snug text-ivory-300">{fig.label}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="border-t border-ivory-50/12 pt-8">
+      <dl className="grid grid-cols-2 gap-6">
+        {problems.figures.map((fig) => (
+          <div key={fig.id}>
+            <dt className="font-serif text-[clamp(2.2rem,3.6vw,3rem)] font-light leading-none tracking-[-0.03em] text-ivory-50">
+              {fig.value}
+            </dt>
+            <dd className="mt-3 text-sm leading-snug text-ivory-300">{fig.label}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-5">
+        <a
+          href={problems.source.href}
+          className="text-label text-sage-400 transition-colors hover:text-sage-300"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {problems.source.label}
+        </a>
+      </p>
+    </div>
   );
 }
 
